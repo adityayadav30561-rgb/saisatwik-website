@@ -1,3 +1,5 @@
+import { sapPage } from "@/content/sap-pages";
+import SapPageView from "@/components/sap-page/SapPageView";
 import HeroA from "@/components/sections/hero/HeroA";
 import HeroB from "@/components/sections/hero/HeroB";
 import HeroC from "@/components/sections/hero/HeroC";
@@ -50,6 +52,12 @@ const HeroMap = () => <HeroB bg="map" />;
 const HeroPhoto = () => <HeroB bg="photo" />;
 const HeroVideo = () => <HeroB bg="video" />;
 
+// SAP page template, shown with the EPPM page, one variant per hero design.
+const Eppm = sapPage("eppm")!;
+const SapPageA = () => <SapPageView page={Eppm} hero="a" />;
+const SapPageB = () => <SapPageView page={Eppm} hero="b" />;
+const SapPageC = () => <SapPageView page={Eppm} hero="c" />;
+
 type Variant = { name: string; C: () => React.ReactElement; idea: string };
 /** `page: true` entries are whole pages (header and footer included), shown without lab spacers. */
 export const LAB: Record<string, { name: string; winner?: string; page?: boolean; variants: Record<string, Variant> }> = {
@@ -60,6 +68,14 @@ export const LAB: Record<string, { name: string; winner?: string; page?: boolean
       b: { name: "Network map", C: HeroMap, idea: "The GCC and India dot map behind the headline; arcs fly from Greater Noida to Riyadh, Dubai and Doha." },
       c: { name: "Project photo", C: HeroPhoto, idea: "A site photograph from saisatwik.com, graded into brand navy." },
       d: { name: "Video", C: HeroVideo, idea: "The saisatwik.com homepage video, compressed to under 1 MB, greyscale and graded navy, with a scrim only behind the headline." },
+    },
+  },
+  sappage: {
+    name: "SAP page · hero", winner: "a", page: true,
+    variants: {
+      a: { name: "Dark stage", C: SapPageA, idea: "Like the homepage hero: dark, headline and facts, the main SAP screen tilting flat as you scroll into a white page." },
+      b: { name: "Light split", C: SapPageB, idea: "Paper background, copy left, the SAP screen in perspective on the right, facts below." },
+      c: { name: "Editorial", C: SapPageC, idea: "White page, large headline, facts row, the SAP screen full width in a paper tray." },
     },
   },
   hero: {
