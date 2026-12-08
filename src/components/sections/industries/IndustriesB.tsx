@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { INDUSTRIES } from "@/content/home";
+import { INDUSTRIES, industryHref } from "@/content/home";
 import Glyph from "@/components/ui/Glyph";
 import { IndustriesIntro, IndustryVisual } from "./shared";
 
@@ -24,7 +24,7 @@ export default function IndustriesB() {
         <IndustriesIntro dark />
         <div data-panels className="mt-14 flex h-[520px] gap-3">
           {top.map((ind, i) => (
-            <Link data-panel key={ind.slug} href={`/industries/${ind.slug}/`} onPointerEnter={() => setOpen(i)} className="relative overflow-hidden rounded-3xl transition-[flex-grow] duration-700 ease-[cubic-bezier(.16,1,.3,1)]" style={{ flexGrow: open === i ? 4 : 1, flexBasis: 0 }}>
+            <Link data-panel key={ind.slug} href={industryHref(ind)} onPointerEnter={() => setOpen(i)} className="relative overflow-hidden rounded-3xl transition-[flex-grow] duration-700 ease-[cubic-bezier(.16,1,.3,1)]" style={{ flexGrow: open === i ? 4 : 1, flexBasis: 0 }}>
               <IndustryVisual ind={ind} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6">
@@ -39,7 +39,7 @@ export default function IndustriesB() {
         <div data-chips className="mt-8 flex flex-wrap gap-3">
           <span className="mr-2 self-center text-[14px] text-white/50">Also serving</span>
           {rest.map((ind) => (
-            <Link data-chip key={ind.slug} href={`/industries/${ind.slug}/`} className="flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-2 text-[14px] ring-1 ring-white/10 transition hover:bg-white hover:text-ink"><Glyph n={ind.icon} className="size-4" />{ind.name}</Link>
+            <Link data-chip key={ind.slug} href={industryHref(ind)} className="flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-2 text-[14px] ring-1 ring-white/10 transition hover:bg-white hover:text-ink"><Glyph n={ind.icon} className="size-4" />{ind.name}</Link>
           ))}
         </div>
       </div>

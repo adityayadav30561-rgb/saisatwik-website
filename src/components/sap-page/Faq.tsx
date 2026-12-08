@@ -5,7 +5,7 @@ import { AskCard } from "@/components/sections/faq/shared";
 import type { SapPage } from "@/content/sap-pages";
 
 /** The homepage FAQ (sticky heading, ruled accordion) with this page's questions. */
-export default function Faq({ page }: { page: SapPage }) {
+export default function Faq({ page, title }: { page: Pick<SapPage, "name" | "faqs">; title?: React.ReactNode }) {
   const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(0);
   useGSAP(() => {
@@ -20,7 +20,7 @@ export default function Faq({ page }: { page: SapPage }) {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <div data-in className="max-w-[460px]">
             <div className="text-[13px] font-medium uppercase tracking-[0.18em] text-brand">Questions</div>
-            <h2 className="mt-4 text-balance text-[38px] leading-[1.05] text-navy sm:text-[52px]">{page.name}: <span className="accent">straight answers.</span></h2>
+            <h2 className="mt-4 text-balance text-[38px] leading-[1.05] text-navy sm:text-[52px]">{title ?? <>{page.name}: <span className="accent">straight answers.</span></>}</h2>
           </div>
           <AskCard />
         </div>

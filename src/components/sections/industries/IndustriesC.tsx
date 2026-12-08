@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { INDUSTRIES } from "@/content/home";
+import { INDUSTRIES, industryHref } from "@/content/home";
 import Glyph from "@/components/ui/Glyph";
 import { IndustriesIntro, IndustryVisual } from "./shared";
 
@@ -21,7 +21,7 @@ export default function IndustriesC() {
         <IndustriesIntro />
         <div data-grid className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {INDUSTRIES.map((ind, i) => (
-            <Link data-card key={ind.slug} href={`/industries/${ind.slug}/`} className={`group relative overflow-hidden rounded-3xl text-white ${i === 0 ? "lg:col-span-2 lg:row-span-2" : ""} ${i === 0 ? "min-h-[460px]" : "min-h-[220px]"}`}>
+            <Link data-card key={ind.slug} href={industryHref(ind)} className={`group relative overflow-hidden rounded-3xl text-white ${i === 0 ? "lg:col-span-2 lg:row-span-2" : ""} ${i === 0 ? "min-h-[460px]" : "min-h-[220px]"}`}>
               <div data-img className="absolute -inset-y-[10%] inset-x-0 transition-transform duration-700 group-hover:scale-105"><IndustryVisual ind={ind} /></div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">

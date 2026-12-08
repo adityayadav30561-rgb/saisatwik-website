@@ -8,7 +8,7 @@ import type { SapPage } from "@/content/sap-pages";
 import Intro from "./Intro";
 
 /** The homepage's pinned stepper, generalised: the list of screens on the left drives a stack of SAP screens on the right. */
-export default function ScreenTour({ page }: { page: SapPage }) {
+export default function ScreenTour({ page, note = "Screens show illustrative sample data for a fictional customer." }: { page: Pick<SapPage, "screens">; note?: string }) {
   const root = useRef<HTMLElement>(null);
   const items = page.screens.items;
   useGSAP(() => {
@@ -79,7 +79,7 @@ export default function ScreenTour({ page }: { page: SapPage }) {
                 );
               })}
             </div>
-            <p className="mt-3 text-right text-[12px] text-mute max-lg:hidden">Screens show illustrative sample data for a fictional customer.</p>
+            <p className="mt-3 text-right text-[12px] text-mute max-lg:hidden">{note}</p>
           </div>
         </div>
       </div>

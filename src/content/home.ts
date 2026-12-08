@@ -130,6 +130,9 @@ export const MAVRO = {
 };
 
 export type Industry = { slug: string; name: string; line: string; icon: string; img?: string; sap?: boolean; tint: string };
+/** Industries with their own page link to it; the rest go to the overview. */
+export const industryHref = (i: { slug: string; sap?: boolean }) => (i.sap ? `/industries/${i.slug}/` : "/industries/");
+
 export const INDUSTRIES: Industry[] = [
   { slug: "construction", name: "Construction", line: "Project controls, subcontractor billing, equipment.", icon: "crane", img: "/industries/construction.webp", sap: true, tint: "#f59e0b" },
   { slug: "oil-and-gas", name: "Oil & Gas", line: "Capex portfolios, turnarounds, joint ventures.", icon: "oil", sap: true, tint: "#0ea5e9" },
@@ -138,8 +141,8 @@ export const INDUSTRIES: Industry[] = [
   { slug: "manufacturing", name: "Manufacturing", line: "Plants, BOMs, quality and supply chain.", icon: "factory", sap: true, tint: "#ef4444" },
   { slug: "logistics", name: "Logistics & Transport", line: "Fleet, warehousing and delivery visibility.", icon: "truck", img: "/industries/logistics.webp", tint: "#f97316" },
   { slug: "bfsi", name: "Banking & Finance", line: "Secure, compliant core and customer apps.", icon: "bank", img: "/industries/bfsi.webp", tint: "#2563eb" },
-  { slug: "fintech", name: "Fintech", line: "Payments, lending and wallets that scale.", icon: "coin", tint: "#8b5cf6" },
+  { slug: "fintech", name: "Fintech", line: "Payments, lending and wallets that scale.", icon: "coin", img: "/industries/fintech.webp", tint: "#8b5cf6" },
   { slug: "healthcare", name: "Healthcare", line: "Clinics, pharma and patient apps.", icon: "heart", img: "/industries/healthcare.webp", tint: "#ec4899" },
-  { slug: "retail", name: "Retail & E-commerce", line: "Stores, marketplaces and loyalty.", icon: "cart", tint: "#14b8a6" },
+  { slug: "retail", name: "Retail & E-commerce", line: "Stores, marketplaces and loyalty.", icon: "cart", img: "/industries/retail.webp", tint: "#14b8a6" },
   { slug: "travel", name: "Travel & Tourism", line: "Booking engines and guest experiences.", icon: "plane", img: "/industries/travel.webp", tint: "#06b6d4" },
 ];

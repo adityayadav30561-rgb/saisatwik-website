@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { INDUSTRIES } from "@/content/home";
+import { INDUSTRIES, industryHref } from "@/content/home";
 import { IndustriesIntro, IndustryVisual } from "./shared";
 
 /** Variant A: "Hover-reveal list": large industry names; a preview card follows the cursor and swaps to the hovered industry. */
@@ -33,7 +33,7 @@ export default function IndustriesA() {
             {INDUSTRIES.map((ind) => <div data-vis key={ind.slug} className="absolute inset-0 opacity-0"><IndustryVisual ind={ind} /></div>)}
           </div>
           {INDUSTRIES.map((ind, i) => (
-            <Link data-item key={ind.slug} href={`/industries/${ind.slug}/`} className="group flex items-baseline justify-between gap-4 border-b border-navy/10 py-5">
+            <Link data-item key={ind.slug} href={industryHref(ind)} className="group flex items-baseline justify-between gap-4 border-b border-navy/10 py-5">
               <span className="flex items-baseline gap-4">
                 <span className="font-mono text-[12px] text-navy/35">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-[23px] font-semibold tracking-[-0.025em] text-navy transition-all sm:text-[28px] xl:text-[30px] duration-500 group-hover:translate-x-2 group-hover:text-brand">{ind.name}</span>
