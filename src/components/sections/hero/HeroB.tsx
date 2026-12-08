@@ -1,0 +1,70 @@
+"use client";
+import { useRef } from "react";
+import { gsap, SplitText, useGSAP, animateScreen } from "@/lib/gsap";
+import Header from "@/components/Header";
+import ScaledScreen from "@/components/ui/ScaledScreen";
+import { Phone } from "@/components/ui/Frames";
+import EppmGantt from "@/components/sap/EppmGantt";
+import { HERO } from "@/content/site";
+import { Ctas, Stats, countStats } from "./shared";
+
+/** Variant B: "Cinematic reveal": centred headline; a large SAP EPPM screen tilts flat and scales up as you scroll, app phones slide in. */
+export default function HeroB() {
+  const root = useRef<HTMLElement>(null);
+  useGSAP(() => {
+    const el = root.current!;
+    const q = gsap.utils.selector(el);
+    const split = SplitText.create(q("[data-hero-title]"), { type: "words,lines", mask: "lines" });
+    const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
+    intro.from(q("[data-header]"), { y: -30, opacity: 0, duration: 1 })
+      .from(q("[data-eyebrow]"), { y: 16, opacity: 0, duration: 0.8 }, 0.1)
+      .from(split.words, { yPercent: 110, duration: 1.1, stagger: 0.035 }, 0.2)
+      .from(q("[data-hero-sub]"), { y: 20, opacity: 0, duration: 1 }, 0.7)
+      .from(q("[data-hero-cta]"), { y: 20, opacity: 0, duration: 1 }, 0.8)
+      .from(q("[data-screen-wrap]"), { y: 200, opacity: 0, duration: 1.6 }, 0.6);
+    animateScreen(q("[data-screen]")[0], intro, 1.2);
+
+    const scrub = gsap.timeline({ scrollTrigger: { trigger: q("[data-scroll-zone]")[0], start: "top top", end: "bottom bottom", scrub: 1 } });
+    scrub.fromTo(q("[data-screen]"), { rotateX: 32, scale: 0.84 }, { rotateX: 0, scale: 1, ease: "none" }, 0)
+      .to(q("[data-screen-wrap]"), { y: () => -window.innerHeight * 0.62, ease: "none" }, 0)
+      .to(q("[data-hero-copy]"), { opacity: 0, y: -120, scale: 0.96, ease: "none", duration: 0.45 }, 0)
+      .fromTo(q("[data-phone-l]"), { x: -160, opacity: 0, rotate: -12 }, { x: 0, opacity: 1, rotate: -6, ease: "power2.out" }, 0.25)
+      .fromTo(q("[data-phone-r]"), { x: 160, opacity: 0, rotate: 12 }, { x: 0, opacity: 1, rotate: 6, ease: "power2.out" }, 0.3)
+    ;
+    const statsTl = gsap.timeline({ scrollTrigger: { trigger: q("[data-stats-bar]")[0], start: "top 90%" } });
+    statsTl.from(q("[data-stat]"), { y: 30, opacity: 0, duration: 0.9, stagger: 0.08, ease: "expo.out" }, 0);
+    countStats(el, statsTl, 0);
+    return () => split.revert();
+  }, { scope: root });
+
+  return (
+    <section ref={root} className="relative isolate overflow-clip bg-ink text-white">
+      <div className="absolute inset-x-0 top-0 -z-10 h-[900px] bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(37,99,235,0.45),transparent_70%)]" />
+      <div className="grid-bg mask-fade-b absolute inset-x-0 top-0 -z-10 h-[900px] opacity-70" />
+      <Header />
+      <div data-scroll-zone className="relative h-[200vh]">
+        <div className="sticky top-0 flex h-[100svh] flex-col items-center overflow-hidden pt-28">
+          <div data-hero-copy className="mx-auto max-w-[980px] px-6 text-center">
+            <div data-eyebrow className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1.5 text-[12.5px] text-white/70 ring-1 ring-white/10">
+              <span className="size-1.5 rounded-full bg-mint" />{HERO.eyebrow} · {HERO.regions.join(" · ")}
+            </div>
+            <h1 data-hero-title className="text-balance text-[48px] font-semibold leading-[1.0] tracking-[-0.04em] sm:text-[64px] xl:text-[80px]">
+              SAP that runs the business. <span className="font-display font-normal italic tracking-[-0.01em] text-glow">Software</span> that grows it.
+            </h1>
+            <p data-hero-sub className="mx-auto mt-5 max-w-[640px] text-[17px] leading-relaxed text-white/65">{HERO.sub}</p>
+            <div className="mt-7 flex justify-center"><Ctas /></div>
+          </div>
+
+          <div data-screen-wrap className="absolute inset-x-0 top-[80%] mx-auto w-[min(1180px,92vw)] [perspective:1800px]">
+            <div data-phone-l className="absolute -left-[10%] top-[16%] z-20 w-[15%]"><Phone src="/screens/app-ayurveda-1.webp" alt="Maharishi Ayurveda app home" /></div>
+            <div data-phone-r className="absolute -right-[10%] top-[10%] z-20 w-[15%]"><Phone src="/screens/app-events-dark-2.webp" alt="Event Intelligence app explore" /></div>
+            <div data-screen className="origin-top overflow-hidden rounded-2xl bg-white shadow-[0_-20px_120px_-10px_rgba(59,130,246,0.55)] ring-1 ring-white/20">
+              <ScaledScreen width={1440} height={900}><EppmGantt /></ScaledScreen>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-stats-bar className="relative mx-auto max-w-[1100px] px-6 pb-24 pt-10"><Stats /></div>
+    </section>
+  );
+}

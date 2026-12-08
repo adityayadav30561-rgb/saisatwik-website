@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+}
+
+@theme {
+  --color-ink: #050b1a;
+  --color-ink-2: #0a1530;
+  --color-navy: #10244f;
+  --color-brand: #2563eb;
+  --color-brand-2: #3b82f6;
+  --color-glow: #60a5fa;
+  --color-mint: #34d399;
+  --color-sand: #f4f1ea;
+  --color-paper: #f7f8fb;
+  --color-line: #e6e9f0;
+  --color-mute: #5b6478;
+  /* SAP Fiori Horizon-like tokens, used only inside SAP screen mock-ups */
+  --color-fiori-bg: #f5f6f7;
+  --color-fiori-brand: #0070f2;
+  --color-fiori-text: #1d2d3e;
+  --color-fiori-sub: #556b82;
+  --color-fiori-line: #e5e9ee;
+  --color-fiori-pos: #188918;
+  --color-fiori-crit: #e76500;
+  --color-fiori-neg: #d20a0a;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body { background: #fff; color: var(--color-ink); font-family: var(--font-sans), system-ui, sans-serif; }
+
+.text-balance { text-wrap: balance; }
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.grid-bg-light {
+  background-image:
+    linear-gradient(to right, rgb(16 36 79 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(16 36 79 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.mask-fade-b { mask-image: linear-gradient(to bottom, #000 60%, transparent); }
+.mask-radial { mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); }
+.split-line { overflow: hidden; padding-bottom: 0.08em; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
