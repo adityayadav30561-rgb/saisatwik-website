@@ -4,22 +4,56 @@ import HeroC from "@/components/sections/hero/HeroC";
 import SapA from "@/components/sections/sap/SapA";
 import SapB from "@/components/sections/sap/SapB";
 import SapC from "@/components/sections/sap/SapC";
+import TrustA from "@/components/sections/trust/TrustA";
+import TrustB from "@/components/sections/trust/TrustB";
+import TrustC from "@/components/sections/trust/TrustC";
+import EccA from "@/components/sections/ecc/EccA";
+import EccB from "@/components/sections/ecc/EccB";
+import EccC from "@/components/sections/ecc/EccC";
+import ServicesA from "@/components/sections/services/ServicesA";
+import ServicesB from "@/components/sections/services/ServicesB";
+import ServicesC from "@/components/sections/services/ServicesC";
 
-export const LAB: Record<string, { name: string; variants: Record<string, { name: string; C: () => React.ReactElement; idea: string }> }> = {
+type Variant = { name: string; C: () => React.ReactElement; idea: string };
+export const LAB: Record<string, { name: string; winner?: string; variants: Record<string, Variant> }> = {
   hero: {
-    name: "Hero",
+    name: "1 · Hero", winner: "b",
     variants: {
       a: { name: "Command centre", C: HeroA, idea: "Dark stage, headline left, layered SAP + MAVRO + app composition with mouse parallax and live chips." },
       b: { name: "Cinematic reveal", C: HeroB, idea: "Centred headline; a big SAP EPPM screen tilts flat and grows as you scroll, app phones slide in." },
       c: { name: "Editorial light", C: HeroC, idea: "Light paper look, rotating capability word, a deck of real screens that shuffles every few seconds." },
     },
   },
+  trust: {
+    name: "2 · Trust bar", winner: "a",
+    variants: {
+      a: { name: "Marquee", C: TrustA, idea: "Rating on the left, an endless client marquee that slows down on hover." },
+      b: { name: "Proof grid", C: TrustB, idea: "Big 4.8/5 rating card with stars popping in, beside a 3×3 client grid that lights up in sequence." },
+      c: { name: "Dark proof strip", C: TrustC, idea: "Continues the dark hero: two counter-scrolling client rows and a rotating one-line client quote." },
+    },
+  },
   sap: {
-    name: "SAP showcase",
+    name: "3 · SAP showcase", winner: "a",
     variants: {
       a: { name: "Pinned stepper", C: SapA, idea: "Section pins; five modules on the left drive a stack of SAP screens on the right." },
       b: { name: "Horizontal reel", C: SapB, idea: "Dark stage, pinned; large SAP screens travel sideways with captions as you scroll." },
       c: { name: "Bento wall", C: SapC, idea: "All five screens at once in a bento grid; cards rise in, screens animate, 3D tilt on hover." },
+    },
+  },
+  ecc: {
+    name: "4 · ECC → S/4HANA 2027", winner: "a",
+    variants: {
+      a: { name: "Live countdown", C: EccA, idea: "Navy band with a ticking days/hours/minutes/seconds countdown and a 4-step migration plan." },
+      b: { name: "Scroll timeline", C: EccB, idea: "A 2024–2030 support timeline fills up to 'today' as you scroll, then the three migration paths." },
+      c: { name: "Giant number + path diagram", C: EccC, idea: "A huge day count and a diagram that draws ECC → Brownfield / Greenfield / Selective → S/4HANA." },
+    },
+  },
+  services: {
+    name: "5 · Services", winner: "a",
+    variants: {
+      a: { name: "Index list", C: ServicesA, idea: "Big numbered rows; hovering a row opens its sub-services with an accent line sweeping across." },
+      b: { name: "Spotlight cards", C: ServicesB, idea: "Dark 3×2 card grid; a light follows your cursor across the card borders; cards rise in a wave." },
+      c: { name: "Sticky split", C: ServicesC, idea: "Sticky heading and counter on the left; each service is a tall card with its own mini visual." },
     },
   },
 };

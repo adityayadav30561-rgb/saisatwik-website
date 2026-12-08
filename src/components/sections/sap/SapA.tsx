@@ -46,7 +46,7 @@ export default function SapA() {
   return (
     <section ref={root} id="sap" className="relative bg-paper py-28">
       <div className="mx-auto max-w-[1320px] px-6"><SectionIntro /></div>
-      <div data-pin className="relative mt-16 h-[100svh]">
+      <div data-pin className="relative mt-2 h-[100svh]">
         <div className="mx-auto grid h-full max-w-[1320px] items-center gap-12 px-6 lg:grid-cols-12">
           <div className="relative lg:col-span-4">
             <div className="absolute left-0 top-0 h-full w-[2px] bg-navy/10"><div data-progress className="h-full w-full origin-top scale-y-0 bg-brand" /></div>
