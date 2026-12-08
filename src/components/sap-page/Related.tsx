@@ -3,6 +3,8 @@ import { useRef } from "react";
 import Link from "next/link";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { INDUSTRIES } from "@/content/home";
+import ScaledScreen from "@/components/ui/ScaledScreen";
+import { CATALOG } from "@/components/sap/catalog";
 import { sapHref, sapPage, type SapPage } from "@/content/sap-pages";
 import Intro from "./Intro";
 
@@ -41,17 +43,27 @@ export default function Related({ page }: { page: SapPage }) {
           <h2 className="text-[30px] leading-tight text-navy sm:text-[38px]">Related <span className="accent">SAP pages</span></h2>
           <Link href="/services/sap/" className="shrink-0 text-[14.5px] font-medium text-brand">All SAP →</Link>
         </div>
-        <ul data-rels className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {related.map((r) => (
-            <li data-rel key={r.slug}>
-              <Link href={sapHref(r.slug)} className="group flex h-full flex-col rounded-[16px] bg-white p-6 ring-1 ring-navy/10 transition hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgba(16,36,79,0.45)]">
-                <span className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-mute">{r.kind === "solution" ? "Solution" : "Service"}</span>
-                <span className="mt-3 text-[19px] font-semibold tracking-tight text-navy">{r.name}</span>
-                <span className="mt-2 text-[14.5px] leading-relaxed text-mute">{r.hero.h1[0]} {r.hero.h1[1]}</span>
-                <span className="mt-auto pt-6 text-[14px] font-medium text-brand">Read more <span className="inline-block transition group-hover:translate-x-1">→</span></span>
-              </Link>
-            </li>
-          ))}
+        <ul data-rels className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+          {related.map((r) => {
+            const S = CATALOG[r.hero.screen];
+            return (
+              <li data-rel key={r.slug} className="w-[78%] shrink-0 snap-start sm:w-auto">
+                <Link href={sapHref(r.slug)} className="group flex h-full flex-col overflow-hidden rounded-[16px] bg-white ring-1 ring-navy/10 transition hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgba(16,36,79,0.45)]">
+                  <div className="border-b border-navy/10 bg-[#eef1f5] px-4 pt-4">
+                    <div className="h-[150px] overflow-hidden rounded-t-[8px] shadow-[0_12px_30px_-18px_rgba(16,36,79,0.5)] ring-1 ring-black/5">
+                      <div className="pointer-events-none transition duration-700 ease-out group-hover:-translate-y-2"><ScaledScreen width={1440} height={900}><S /></ScaledScreen></div>
+                    </div>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-mute">{r.kind === "solution" ? "Solution" : "Service"}</span>
+                    <span className="mt-3 text-[19px] font-semibold tracking-tight text-navy group-hover:text-brand">{r.name}</span>
+                    <span className="mt-2 text-[14.5px] leading-relaxed text-mute">{r.hero.h1[0]} {r.hero.h1[1]}</span>
+                    <span className="mt-auto pt-6 text-[14px] font-medium text-brand">Read more <span className="inline-block transition group-hover:translate-x-1">→</span></span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
