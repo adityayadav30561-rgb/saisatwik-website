@@ -13,6 +13,8 @@ import { FaqB as SapFaqB, FaqC as SapFaqC } from "@/components/sap-page/alt/Faq"
 import { sapPage } from "@/content/sap-pages";
 import SapPageView from "@/components/sap-page/SapPageView";
 import IndustryView from "@/components/industry/IndustryView";
+import ServiceView from "@/components/service/ServiceView";
+import { servicePage } from "@/content/services";
 import { industryPage } from "@/content/industries";
 import HeroA from "@/components/sections/hero/HeroA";
 import HeroB from "@/components/sections/hero/HeroB";
@@ -80,6 +82,12 @@ const IndPageA = () => <IndustryView page={Construction} hero="a" />;
 const IndPageB = () => <IndustryView page={Construction} hero="b" />;
 const IndPageC = () => <IndustryView page={Construction} hero="c" />;
 
+// Service page template, shown with the Custom Software page, one variant per hero design.
+const Custom = servicePage("custom-software-development")!;
+const SvcPageA = () => <ServiceView page={Custom} hero="a" />;
+const SvcPageB = () => <ServiceView page={Custom} hero="b" />;
+const SvcPageC = () => <ServiceView page={Custom} hero="c" />;
+
 type Variant = { name: string; C: () => React.ReactElement; idea: string };
 /** `page: true` entries are whole pages (header and footer included), shown without lab spacers. */
 export const LAB: Record<string, { name: string; winner?: string; page?: boolean; variants: Record<string, Variant> }> = {
@@ -106,6 +114,14 @@ export const LAB: Record<string, { name: string; winner?: string; page?: boolean
       a: { name: "Photo card", C: IndPageA, idea: "Dark page; copy left, a navy-graded photo on the right with an SAP screen overlapping its corner and status chips on top; facts row below." },
       b: { name: "Full bleed", C: IndPageB, idea: "The photo fills the first screen behind a large headline; the SAP screen floats over its bottom edge into the white page, with the facts beside it." },
       c: { name: "Collage", C: IndPageC, idea: "Light page; copy and facts left; two photos and the SAP screen overlap like a pinned board on the right, each layer drifting at its own speed." },
+    },
+  },
+  servicepage: {
+    name: "Service page · 1 · Hero", winner: "a", page: true,
+    variants: {
+      a: { name: "Dark split", C: SvcPageA, idea: "Dark stage like the homepage: copy left, the product screen right in a browser frame, facts row below." },
+      b: { name: "Full bleed", C: SvcPageB, idea: "Like the industry pages: the service photo fills the first screen behind the headline; the product screen floats over its bottom edge, facts beside it." },
+      c: { name: "Centred stage", C: SvcPageC, idea: "Light paper page, centred headline and buttons, the product screen full width below, tilting flat as you scroll; facts underneath." },
     },
   },
   "sap-problems": {

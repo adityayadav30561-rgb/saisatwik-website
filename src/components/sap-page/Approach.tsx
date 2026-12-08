@@ -5,7 +5,7 @@ import type { SapPage } from "@/content/sap-pages";
 import Intro from "./Intro";
 
 /** How the work runs: numbered steps on a line that draws itself across (down, on phones). */
-export default function Approach({ page }: { page: SapPage }) {
+export default function Approach({ page }: { page: Pick<SapPage, "name" | "approach"> }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const q = gsap.utils.selector(root);

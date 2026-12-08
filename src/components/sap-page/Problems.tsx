@@ -5,7 +5,7 @@ import type { SapPage } from "@/content/sap-pages";
 import Intro from "./Intro";
 
 /** What goes wrong today, and what changes: a ruled two-column list. */
-export default function Problems({ page }: { page: SapPage }) {
+export default function Problems({ page, outcome }: { page: Pick<SapPage, "name" | "problems">; outcome?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const q = gsap.utils.selector(root);
@@ -23,7 +23,7 @@ export default function Problems({ page }: { page: SapPage }) {
       <div className="mx-auto max-w-[1320px] px-5 sm:px-6">
         <Intro eyebrow="Why it matters" h2={problems.h2} intro={problems.intro} />
         <div className="mt-14 hidden grid-cols-[56px_1fr_72px_1fr] border-b border-navy/15 pb-3 font-mono text-[11.5px] uppercase tracking-[0.14em] text-mute md:grid">
-          <span /><span>Today</span><span /><span className="text-brand">With {page.name}, set up properly</span>
+          <span /><span>Today</span><span /><span className="text-brand">{outcome ?? `With ${page.name}, set up properly`}</span>
         </div>
         <ol className="max-md:mt-12 max-md:border-t max-md:border-navy/15">
           {problems.items.map((it, i) => (
