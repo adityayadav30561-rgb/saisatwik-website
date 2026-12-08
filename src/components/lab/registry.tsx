@@ -1,3 +1,15 @@
+import Problems from "@/components/sap-page/Problems";
+import ScreenTour from "@/components/sap-page/ScreenTour";
+import Scope from "@/components/sap-page/Scope";
+import Approach from "@/components/sap-page/Approach";
+import Related from "@/components/sap-page/Related";
+import SapFaq from "@/components/sap-page/Faq";
+import { ProblemsB, ProblemsC } from "@/components/sap-page/alt/Problems";
+import { ScreenTourB, ScreenTourC } from "@/components/sap-page/alt/ScreenTour";
+import { ScopeB, ScopeC } from "@/components/sap-page/alt/Scope";
+import { ApproachB, ApproachC } from "@/components/sap-page/alt/Approach";
+import { RelatedB, RelatedC } from "@/components/sap-page/alt/Related";
+import { FaqB as SapFaqB, FaqC as SapFaqC } from "@/components/sap-page/alt/Faq";
 import { sapPage } from "@/content/sap-pages";
 import SapPageView from "@/components/sap-page/SapPageView";
 import HeroA from "@/components/sections/hero/HeroA";
@@ -57,6 +69,8 @@ const Eppm = sapPage("eppm")!;
 const SapPageA = () => <SapPageView page={Eppm} hero="a" />;
 const SapPageB = () => <SapPageView page={Eppm} hero="b" />;
 const SapPageC = () => <SapPageView page={Eppm} hero="c" />;
+type SP = (p: { page: typeof Eppm }) => React.ReactElement;
+const on = (C: SP) => function SapSection() { return <C page={Eppm} />; };
 
 type Variant = { name: string; C: () => React.ReactElement; idea: string };
 /** `page: true` entries are whole pages (header and footer included), shown without lab spacers. */
@@ -71,11 +85,59 @@ export const LAB: Record<string, { name: string; winner?: string; page?: boolean
     },
   },
   sappage: {
-    name: "SAP page · hero", winner: "a", page: true,
+    name: "SAP page · 1 · Hero", winner: "a", page: true,
     variants: {
       a: { name: "Dark stage", C: SapPageA, idea: "Like the homepage hero: dark, headline and facts, the main SAP screen tilting flat as you scroll into a white page." },
       b: { name: "Light split", C: SapPageB, idea: "Paper background, copy left, the SAP screen in perspective on the right, facts below." },
       c: { name: "Editorial", C: SapPageC, idea: "White page, large headline, facts row, the SAP screen full width in a paper tray." },
+    },
+  },
+  "sap-problems": {
+    name: "SAP page · 2 · Problems → outcomes", winner: "a",
+    variants: {
+      a: { name: "Ruled list", C: on(Problems), idea: "Two columns on rules: today on the left, the outcome in serif on the right, joined by a short line that draws in." },
+      b: { name: "Before / after cards", C: on(ProblemsB), idea: "A 2×2 grid of cards: a paper 'Today' half and a white outcome half that slides up into place." },
+      c: { name: "Struck through", C: on(ProblemsC), idea: "Sticky heading; each problem is crossed out by a red line as you scroll, and the outcome rises beneath it." },
+    },
+  },
+  "sap-screens": {
+    name: "SAP page · 3 · Screen tour", winner: "a",
+    variants: {
+      a: { name: "Pinned stepper", C: on(ScreenTour), idea: "The homepage pattern: section pins, the list of screens on the left drives a stack of SAP screens on the right." },
+      b: { name: "Tabbed viewer", C: on(ScreenTourB), idea: "Tabs above one large screen; they advance every 7 seconds with a filling bar and pause on hover. Caption and points beside." },
+      c: { name: "Alternating rows", C: on(ScreenTourC), idea: "No pinning: each screen gets its own row, text and screen swap sides, the screen unmasks top-down as it enters." },
+    },
+  },
+  "sap-scope": {
+    name: "SAP page · 4 · Scope", winner: "a",
+    variants: {
+      a: { name: "Navy grid", C: on(Scope), idea: "Navy band, groups in a 3×2 ruled grid with short dash bullets." },
+      b: { name: "Index with chips", C: on(ScopeB), idea: "White page, sticky heading; each group a large serif name with its items as chips." },
+      c: { name: "Navigator", C: on(ScopeC), idea: "Navy band; group names as a vertical tab list, the chosen group's items shown large on the right." },
+    },
+  },
+  "sap-approach": {
+    name: "SAP page · 5 · Approach", winner: "a",
+    variants: {
+      a: { name: "Timeline", C: on(Approach), idea: "Numbered steps on a line that draws across (down on phones), with duration, title and description." },
+      b: { name: "Plan as a Gantt", C: on(ApproachB), idea: "A project-plan table: phases on the left, bars stepping down a timeline grid and growing into place." },
+      c: { name: "Stacked cards", C: on(ApproachC), idea: "Sticky heading; each step is a big card that sticks and stacks over the previous one as you scroll." },
+    },
+  },
+  "sap-related": {
+    name: "SAP page · 6 · Industries & related", winner: "a",
+    variants: {
+      a: { name: "Ruled lists", C: on(Related), idea: "Industries as a ruled list with notes beside the heading; related pages as four cards." },
+      b: { name: "Industry tiles", C: on(RelatedB), idea: "Industries as tiles with their colour band; related pages as a ruled list with type labels." },
+      c: { name: "Dark band", C: on(RelatedC), idea: "Dark navy band: industries as big serif words with notes, related pages as glass cards." },
+    },
+  },
+  "sap-faq": {
+    name: "SAP page · 7 · FAQ", winner: "a",
+    variants: {
+      a: { name: "Sticky accordion", C: on(SapFaq), idea: "The homepage FAQ: sticky heading and contact card, ruled serif accordion." },
+      b: { name: "Open answers", C: on(SapFaqB), idea: "No accordion: every question and answer visible in two columns, with an 'Ask your own question' button." },
+      c: { name: "Centred accordion", C: on(SapFaqC), idea: "Narrow centred column of rounded question cards on paper, contact lines underneath." },
     },
   },
   hero: {
