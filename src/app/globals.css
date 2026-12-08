@@ -35,6 +35,10 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
+/* Nothing may widen the page on phones (real devices can measure text wider than emulation); clip keeps sticky/pins working. */
+html, body { overflow-x: clip; }
+@supports not (overflow: clip) { body { overflow-x: hidden; } }
+
 body { background: #fff; color: var(--color-ink); font-family: var(--font-sans), system-ui, sans-serif; }
 
 /* Unlayered, so these win over utility classes: every h1/h2 is set in the display serif. */
