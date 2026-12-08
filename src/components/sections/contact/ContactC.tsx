@@ -4,7 +4,7 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/contact/ContactForm";
-import { DirectLines, Offices, useLocalTime } from "@/components/contact/shared";
+import { DirectLines, HqAddress, Offices, useLocalTime } from "@/components/contact/shared";
 import { NEXT_STEPS } from "@/content/contact";
 
 /** Variant C: "Letter": one dark page; a large serif line with the live time at head office, direct lines set large, the form in chips; next steps as a quiet strip. */
@@ -46,7 +46,7 @@ export default function ContactC() {
         </div>
       </section>
       <section data-offices className="border-t border-white/10 py-16 sm:py-20">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-6"><Offices dark /></div>
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-6"><div className="mb-10"><HqAddress dark /></div><Offices dark /></div>
       </section>
       <Footer />
     </div>

@@ -92,11 +92,26 @@ export function Offices({ dark = false, cols = "grid-cols-2 lg:grid-cols-4" }: {
             </div>
             <div className={`mt-5 text-[17px] font-semibold tracking-tight sm:mt-6 sm:text-[19px] ${dark ? "text-white" : "text-navy"}`}>{o.city}</div>
             <div className={`text-[13px] leading-snug sm:text-[13.5px] ${dark ? "text-white/55" : "text-mute"}`}>{o.country} · {o.role}</div>
-            {"lines" in o && o.lines && <address className={`mt-4 text-[12.5px] not-italic sm:text-[13.5px] leading-relaxed ${dark ? "text-white/70" : "text-navy/80"}`}>{o.lines.map((l) => <div key={l}>{l}</div>)}</address>}
           </li>
         );
       })}
     </ul>
+  );
+}
+
+/** Head office address with a directions link; shown once, beside the office clocks. */
+export function HqAddress({ dark = false }: { dark?: boolean }) {
+  const hq = OFFICES[0];
+  const q = encodeURIComponent(`${hq.lines!.join(", ")}, India`);
+  return (
+    <div className={`flex gap-4 ${dark ? "text-white" : "text-navy"}`}>
+      <svg viewBox="0 0 24 24" className={`mt-0.5 size-5 shrink-0 ${dark ? "text-glow" : "text-brand"}`} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+      <div>
+        <div className={`font-mono text-[11.5px] uppercase tracking-[0.14em] ${dark ? "text-white/40" : "text-mute"}`}>Head office</div>
+        <address className="mt-1.5 text-[15px] not-italic leading-relaxed">{hq.lines!.join(", ")}</address>
+        <a href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener" className={`mt-2 inline-flex text-[14px] font-medium underline-offset-4 hover:underline ${dark ? "text-glow" : "text-brand"}`}>Get directions ↗</a>
+      </div>
+    </div>
   );
 }
 

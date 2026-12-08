@@ -4,7 +4,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactForm, { useTopicParam } from "@/components/contact/ContactForm";
-import { DirectLines, NextSteps, Offices } from "@/components/contact/shared";
+import { DirectLines, HqAddress, NextSteps, Offices } from "@/components/contact/shared";
 import DotMap, { Arcs, Pins } from "@/components/sections/locations/DotMap";
 import { INTENTS } from "@/content/contact";
 
@@ -81,6 +81,7 @@ export default function ContactB() {
           <div>
             <h2 className="text-[34px] leading-tight sm:text-[44px]">One team, <span className="accent">four cities.</span></h2>
             <p className="mt-4 max-w-[460px] text-[16px] leading-relaxed text-white/60">Delivery runs from our head office in Greater Noida; consultants work on site in Riyadh, Dubai and Doha.</p>
+            <div className="mt-7"><HqAddress dark /></div>
             <div className="mt-8"><Offices dark cols="grid-cols-2" /></div>
           </div>
           <DotMap className="h-auto w-full"><Arcs /><Pins /></DotMap>
