@@ -13,6 +13,15 @@ import EccC from "@/components/sections/ecc/EccC";
 import ServicesA from "@/components/sections/services/ServicesA";
 import ServicesB from "@/components/sections/services/ServicesB";
 import ServicesC from "@/components/sections/services/ServicesC";
+import WorkA from "@/components/sections/work/WorkA";
+import WorkB from "@/components/sections/work/WorkB";
+import WorkC from "@/components/sections/work/WorkC";
+import MavroA from "@/components/sections/mavro/MavroA";
+import MavroB from "@/components/sections/mavro/MavroB";
+import MavroC from "@/components/sections/mavro/MavroC";
+import IndustriesA from "@/components/sections/industries/IndustriesA";
+import IndustriesB from "@/components/sections/industries/IndustriesB";
+import IndustriesC from "@/components/sections/industries/IndustriesC";
 
 type Variant = { name: string; C: () => React.ReactElement; idea: string };
 export const LAB: Record<string, { name: string; winner?: string; variants: Record<string, Variant> }> = {
@@ -54,6 +63,30 @@ export const LAB: Record<string, { name: string; winner?: string; variants: Reco
       a: { name: "Index list", C: ServicesA, idea: "Big numbered rows; hovering a row opens its sub-services with an accent line sweeping across." },
       b: { name: "Spotlight cards", C: ServicesB, idea: "Dark 3×2 card grid; a light follows your cursor across the card borders; cards rise in a wave." },
       c: { name: "Sticky split", C: ServicesC, idea: "Sticky heading and counter on the left; each service is a tall card with its own mini visual." },
+    },
+  },
+  work: {
+    name: "6 · Our work", winner: "a",
+    variants: {
+      a: { name: "Project switcher", C: WorkA, idea: "Tabs swap a 3D stage of fanned phones between the two apps, with the case summary beside it." },
+      b: { name: "Case rows with parallax", C: WorkB, idea: "Each project is a full-bleed coloured row; its phones drift at different speeds as you scroll." },
+      c: { name: "One phone, many screens", C: WorkC, idea: "One big phone pins in the centre; scrolling swaps through 8 real screens, Apple-style." },
+    },
+  },
+  mavro: {
+    name: "7 · MAVRO", winner: "b",
+    variants: {
+      a: { name: "Dashboard tour", C: MavroA, idea: "Tabs with progress bars auto-cycle MAVRO's five role dashboards inside a browser." },
+      b: { name: "Works with your ERP", C: MavroB, idea: "Animated integration diagram: SAP / Oracle / Tally → MAVRO Database → MAVRO App, with data pulses." },
+      c: { name: "Module constellation", C: MavroC, idea: "Central dashboard with 16 module chips that fly into orbit and drift." },
+    },
+  },
+  industries: {
+    name: "8 · Industries", winner: "a",
+    variants: {
+      a: { name: "Hover-reveal list", C: IndustriesA, idea: "Big industry names in two columns; a preview card follows the cursor and swaps per industry." },
+      b: { name: "Expanding panels", C: IndustriesB, idea: "The five SAP-focus industries as tall panels that widen on hover; the rest as chips." },
+      c: { name: "Photo grid", C: IndustriesC, idea: "Bento of photo / tinted cards with inner parallax; construction leads as the big tile." },
     },
   },
 };

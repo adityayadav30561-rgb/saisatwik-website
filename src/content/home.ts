@@ -91,3 +91,55 @@ export const TESTIMONIALS = [
   { who: "Liberty", topic: "Staffing", short: "Their swift response and delivery of outstanding candidates have truly impressed us.",
     quote: "Working with SaiSatwik Technologies for our staffing requirements has been a fantastic experience. Their swift response and delivery of outstanding candidates have truly impressed us. They are attentive to our needs and provide us with exceptional talent that aligns perfectly with our requirements." },
 ];
+
+/** Credit line for app case studies built with Nirman Digital. Final wording is pending the owner's decision. */
+export const WORK_CREDIT = "App case studies delivered with Nirman Digital";
+
+export type AppCase = { key: string; name: string; kind: string; place: string; stack: string; bg: string; dark: boolean; summary: string; features: string[]; screens: { src: string; label: string }[] };
+export const APP_CASES: AppCase[] = [
+  { key: "ayurveda", name: "Maharishi Ayurveda", kind: "Wellness shopping app", place: "India", stack: "React Native · Expo · iOS & Android", bg: "#2b1d12", dark: true,
+    summary: "Shop by how you want to feel, book an online Vaidya consultation and follow a daily wellness routine, all in one app.",
+    features: ["Shop by concern", "₹499 Vaidya video consults", "Daily routines & streaks"],
+    screens: [
+      { src: "/screens/app-ayurveda-1.webp", label: "Home" }, { src: "/screens/app-ayurveda-2.webp", label: "Product" },
+      { src: "/screens/app-ayurveda-3.webp", label: "Consult" }, { src: "/screens/app-ayurveda-4.webp", label: "My Wellness" },
+    ] },
+  { key: "events", name: "Event Intelligence India", kind: "Enterprise events app", place: "India", stack: "React Native · Expo · offline-first", bg: "#0d1633", dark: true,
+    summary: "Find SAP, ERP and AI events by city and interest, register in a tap and carry the event day offline: agenda, map and checklist.",
+    features: ["Smart event search", "Works without signal", "Agenda, speakers, exhibitors"],
+    screens: [
+      { src: "/screens/app-events-dark-1.webp", label: "Home" }, { src: "/screens/app-events-dark-2.webp", label: "Explore" },
+      { src: "/screens/app-events-dark-3.webp", label: "Event" }, { src: "/screens/app-events-dark-4.webp", label: "Event day" },
+    ] },
+];
+
+export const MAVRO = {
+  url: "https://mavro.tech/",
+  tagline: "The Super ERP for Indian businesses",
+  body: "Our own ERP: core finance, sales, buying, stock, production and people, plus vendor and channel portals, on one platform with one set of business data.",
+  points: ["Live in 25–30 days", "GST e-invoicing & India payroll built in", "Works alongside SAP, Oracle and Tally"],
+  tabs: [
+    { key: "leadership", label: "Leadership", src: "/screens/mavro-leadership.webp", caption: "The whole business on one screen: order book, revenue, delivery and cash." },
+    { key: "sales", label: "Sales", src: "/screens/mavro-sales.webp", caption: "Every document on an order, from quotation to payment, in one flow." },
+    { key: "production", label: "Production", src: "/screens/mavro-production.webp", caption: "Work orders, BOMs and shop-floor progress, live." },
+    { key: "stores", label: "Stores", src: "/screens/mavro-stores.webp", caption: "Batch, lot and serial stock across warehouses." },
+    { key: "finance", label: "Finance", src: "/screens/mavro-finance.webp", caption: "Receivables, payables and cash, matched to the bank." },
+  ],
+  modules: ["Accounting", "Order to Cash", "CRM", "Procure to Pay", "Inventory", "Gate Entry", "Production", "Quality & Vendor Audit", "HRMS & Payroll", "Asset Management", "Travel & Expense", "Project Management", "Vendor Portal", "Dealer Portal", "Data Analytics", "Warehouse Management"],
+  erps: ["SAP S/4HANA · ECC", "Oracle EBS · Fusion", "TallyPrime · ERP 9", "Any legacy ERP"],
+};
+
+export type Industry = { slug: string; name: string; line: string; icon: string; img?: string; sap?: boolean; tint: string };
+export const INDUSTRIES: Industry[] = [
+  { slug: "construction", name: "Construction", line: "Project controls, subcontractor billing, equipment.", icon: "crane", img: "/industries/construction.webp", sap: true, tint: "#f59e0b" },
+  { slug: "oil-and-gas", name: "Oil & Gas", line: "Capex portfolios, turnarounds, joint ventures.", icon: "oil", sap: true, tint: "#0ea5e9" },
+  { slug: "public-sector", name: "Public Sector", line: "Programme governance and budget control.", icon: "gov", sap: true, tint: "#6366f1" },
+  { slug: "utilities", name: "Utilities", line: "Asset-intensive capital works and maintenance.", icon: "bolt", sap: true, tint: "#10b981" },
+  { slug: "manufacturing", name: "Manufacturing", line: "Plants, BOMs, quality and supply chain.", icon: "factory", sap: true, tint: "#ef4444" },
+  { slug: "logistics", name: "Logistics & Transport", line: "Fleet, warehousing and delivery visibility.", icon: "truck", img: "/industries/logistics.webp", tint: "#f97316" },
+  { slug: "bfsi", name: "Banking & Finance", line: "Secure, compliant core and customer apps.", icon: "bank", img: "/industries/bfsi.webp", tint: "#2563eb" },
+  { slug: "fintech", name: "Fintech", line: "Payments, lending and wallets that scale.", icon: "coin", tint: "#8b5cf6" },
+  { slug: "healthcare", name: "Healthcare", line: "Clinics, pharma and patient apps.", icon: "heart", img: "/industries/healthcare.webp", tint: "#ec4899" },
+  { slug: "retail", name: "Retail & E-commerce", line: "Stores, marketplaces and loyalty.", icon: "cart", tint: "#14b8a6" },
+  { slug: "travel", name: "Travel & Tourism", line: "Booking engines and guest experiences.", icon: "plane", img: "/industries/travel.webp", tint: "#06b6d4" },
+];
