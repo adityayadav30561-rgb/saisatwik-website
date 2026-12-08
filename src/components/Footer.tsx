@@ -6,9 +6,9 @@ import { Logo } from "./ui/Logo";
 export default function Footer() {
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto max-w-[1320px] px-6 pb-10 pt-20">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_repeat(3,1fr)_1.2fr]">
-          <div>
+      <div className="mx-auto max-w-[1320px] px-5 pb-10 pt-16 sm:px-6 sm:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-[1.2fr_repeat(3,1fr)_1.2fr]">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Logo light />
             <p className="mt-5 max-w-[280px] text-[14.5px] leading-relaxed text-white/55">SAP consulting, software and cloud for project-driven companies in the GCC and India.</p>
           </div>
@@ -20,7 +20,7 @@ export default function Footer() {
               </ul>
             </nav>
           ))}
-          <div>
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <div className="font-mono text-[12px] uppercase tracking-[0.14em] text-white/40">Contact</div>
             <div className="mt-5 space-y-2.5 text-[14.5px]">
               <a href={`mailto:${CONTACT.email}`} className="block text-white/75 hover:text-white">{CONTACT.email}</a>

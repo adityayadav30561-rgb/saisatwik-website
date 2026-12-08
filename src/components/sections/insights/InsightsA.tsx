@@ -27,7 +27,7 @@ export default function InsightsA() {
           <div data-lead>
             <Link href={`/blog/${lead.slug}/`} className="group block">
               <Cover motif={lead.motif} className="aspect-[16/10] rounded-[6px]" />
-              <div className="mt-6 flex gap-3 font-mono text-[12.5px] uppercase tracking-[0.08em] text-mute"><span className="text-brand">{lead.cat}</span><span>{fmtDate(lead.date)}</span><span>{lead.mins} min read</span></div>
+              <div className="mt-6 flex flex-wrap gap-x-3 font-mono text-[12.5px] uppercase tracking-[0.08em] text-mute"><span className="text-brand">{lead.cat}</span><span>{fmtDate(lead.date)}</span><span>{lead.mins} min read</span></div>
               <h3 className="mt-3 font-display text-[34px] leading-[1.12] text-navy decoration-1 underline-offset-[6px] group-hover:underline">{lead.title}</h3>
               <p className="mt-3 max-w-[560px] text-[16px] leading-relaxed text-mute">{lead.excerpt}</p>
             </Link>
@@ -38,7 +38,7 @@ export default function InsightsA() {
                 <span data-rule className="absolute inset-x-0 top-0 h-px bg-navy/12" />
                 <div data-item><Link href={`/blog/${p.slug}/`} className="group grid grid-cols-[1fr_108px] items-center gap-6 py-6">
                   <div>
-                    <div className="flex gap-3 font-mono text-[12px] uppercase tracking-[0.08em] text-mute"><span className={p.cat === "SAP" ? "text-brand" : "text-[#0f766e]"}>{p.cat}</span><span>{fmtDate(p.date)}</span><span>{p.mins} min</span></div>
+                    <div className="flex flex-wrap gap-x-3 font-mono text-[12px] uppercase tracking-[0.08em] text-mute"><span className={p.cat === "SAP" ? "text-brand" : "text-[#0f766e]"}>{p.cat}</span><span>{fmtDate(p.date)}</span><span>{p.mins} min</span></div>
                     <h3 className="mt-2 font-display text-[22px] leading-[1.2] text-navy transition group-hover:text-brand">{p.title}</h3>
                   </div>
                   <Cover motif={p.motif} className="aspect-[4/3] rounded-[4px] transition duration-500 group-hover:scale-[1.04]" />

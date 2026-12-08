@@ -22,9 +22,9 @@ export default function TestimonialsA() {
 
   const t = TESTIMONIALS[i];
   return (
-    <section ref={root} className="relative overflow-hidden bg-white py-28">
-      <div className="pointer-events-none absolute -right-10 -top-24 select-none font-display text-[420px] leading-none text-navy/[0.04]">&ldquo;</div>
-      <div className="relative mx-auto grid max-w-[1320px] gap-14 px-6 lg:grid-cols-[0.75fr_1.25fr]">
+    <section ref={root} className="relative overflow-hidden bg-white py-20 sm:py-28">
+      <div className="pointer-events-none absolute -right-10 -top-24 select-none font-display text-[260px] sm:text-[420px] leading-none text-navy/[0.04]">&ldquo;</div>
+      <div className="relative mx-auto grid max-w-[1320px] gap-10 px-5 sm:gap-14 sm:px-6 lg:grid-cols-[0.75fr_1.25fr]">
         <div>
           <TestiIntro />
           <ul data-in className="mt-10 space-y-1">
@@ -32,7 +32,7 @@ export default function TestimonialsA() {
               <li key={c.who}>
                 <button onClick={() => setI(k)} className="group w-full py-2 text-left">
                   <div className="flex items-baseline justify-between">
-                    <span className={`text-[17px] font-semibold transition ${k === i ? "text-navy" : "text-navy/35 group-hover:text-navy/70"}`}>{c.who}</span>
+                    <span className={`text-[16px] font-semibold transition sm:text-[17px] ${k === i ? "text-navy" : "text-navy/35 group-hover:text-navy/70"}`}>{c.who}</span>
                     <span className={`text-[13px] transition ${k === i ? "text-brand" : "text-navy/30"}`}>{c.topic}</span>
                   </div>
                   <div className="mt-2 h-[2px] overflow-hidden rounded-full bg-navy/10"><div data-bar={k} className="h-full origin-left scale-x-0 bg-brand" /></div>
@@ -42,8 +42,8 @@ export default function TestimonialsA() {
           </ul>
         </div>
         <figure data-in className="flex flex-col justify-center">
-          <blockquote key={t.who} data-quote className="text-balance text-[28px] font-medium leading-[1.3] tracking-[-0.015em] text-navy sm:text-[34px]">&ldquo;{t.quote}&rdquo;</blockquote>
-          <figcaption data-who key={`w-${t.who}`} className="mt-10 flex items-center gap-4">
+          <blockquote key={t.who} data-quote className="text-pretty text-[21px] font-medium leading-[1.35] min-[400px]:text-[23px] tracking-[-0.015em] text-navy sm:text-[34px]">&ldquo;{t.quote}&rdquo;</blockquote>
+          <figcaption data-who key={`w-${t.who}`} className="mt-7 flex items-center gap-4 sm:mt-10">
             <span className="grid size-14 place-items-center rounded-full bg-navy text-[17px] font-semibold text-white">{initials(t.who)}</span>
             <span><span className="block text-[18px] font-semibold text-navy">{t.who}</span><span className="text-[14px] text-mute">{t.topic}</span></span>
           </figcaption>

@@ -20,10 +20,10 @@ export function Stats({ dark = true, className = "", compact = false }: { dark?:
       {STATS.map((s) => (
         <div data-stat key={s.label} className={`border-l ${compact ? "pl-3" : "pl-4"} ${dark ? "border-white/15" : "border-navy/15"}`}>
           <dt className="sr-only">{s.label}</dt>
-          <dd className={`tabular ${compact ? "text-[26px]" : "text-[30px]"} font-semibold tracking-tight ${dark ? "text-white" : "text-navy"}`}>
+          <dd className={`tabular ${compact ? "text-[26px]" : "text-[26px] sm:text-[30px]"} font-semibold tracking-tight ${dark ? "text-white" : "text-navy"}`}>
             <span data-stat-count={s.value} data-dec={s.dec ?? 0}>{s.value}</span>{s.suffix}
           </dd>
-          <dd className={`${compact ? "text-[12px] leading-snug" : "text-[13px]"} ${dark ? "text-white/55" : "text-mute"}`}>{s.label}</dd>
+          <dd className={`${compact ? "text-[12px] leading-snug" : "text-[12.5px] leading-snug sm:text-[13px]"} ${dark ? "text-white/55" : "text-mute"}`}>{s.label}</dd>
         </div>
       ))}
     </dl>

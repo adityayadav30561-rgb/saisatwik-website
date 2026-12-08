@@ -37,24 +37,26 @@ export default function SapA() {
       tl.to(screens[i], { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 1 }, i - 1)
         .fromTo(screens[i - 1], { scale: 1, filter: "brightness(1)" }, { scale: 0.94, filter: "brightness(0.9)", ease: "power2.inOut", duration: 1, immediateRender: false }, i - 1);
     }
-    tl.to(q("[data-progress]"), { scaleY: 1, ease: "none", duration: n - 1 }, 0);
+    const wide = window.matchMedia("(min-width: 1024px)").matches;
+    tl.to(q("[data-progress]"), wide ? { scaleY: 1, ease: "none", duration: n - 1 } : { scaleX: 1, ease: "none", duration: n - 1 }, 0);
 
     gsap.from(q("[data-intro] > *"), { y: 40, opacity: 0, duration: 1, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 75%" } });
     ScrollTrigger.refresh();
   }, { scope: root });
 
   return (
-    <section ref={root} id="sap" className="relative bg-paper py-28">
-      <div className="mx-auto max-w-[1320px] px-6"><SectionIntro /></div>
+    <section ref={root} id="sap" className="relative bg-paper py-20 sm:py-28">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-6"><SectionIntro /></div>
       <div data-pin className="relative mt-2 h-[100svh]">
-        <div className="mx-auto grid h-full max-w-[1320px] items-center gap-12 px-6 lg:grid-cols-12">
+        {/* Phones/tablets: screen on top, only the active step's card below it, progress as a bar. Desktop: list left, screens right. */}
+        <div className="mx-auto flex h-full max-w-[1320px] flex-col justify-center gap-6 px-5 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="relative lg:col-span-4">
-            <div className="absolute left-0 top-0 h-full w-[2px] bg-navy/10"><div data-progress className="h-full w-full origin-top scale-y-0 bg-brand" /></div>
-            <ol className="space-y-2 pl-8">
+            <div className="absolute left-0 top-0 h-[2px] w-full bg-navy/10 lg:h-full lg:w-[2px]"><div data-progress className="h-full w-full origin-left scale-x-0 bg-brand lg:origin-top lg:scale-x-100 lg:scale-y-0" /></div>
+            <ol className="space-y-2 pt-4 lg:pl-8 lg:pt-0">
               {SAP_MODULES.map((m, i) => (
-                <li data-step-item key={m.key} className="group rounded-2xl p-4 transition-all duration-500 data-[active]:bg-white data-[active]:shadow-[0_20px_50px_-25px_rgba(16,36,79,0.35)]">
+                <li data-step-item key={m.key} className="group rounded-2xl p-4 max-lg:hidden max-lg:data-[active]:block transition-all duration-500 data-[active]:bg-white data-[active]:shadow-[0_20px_50px_-25px_rgba(16,36,79,0.35)]">
                   <div className="flex items-center gap-3 text-[13px] font-semibold text-navy/40 transition-colors group-data-[active]:text-brand">
-                    <span className="tabular">0{i + 1}</span>{m.tag}
+                    <span className="tabular">0{i + 1}<span className="lg:hidden"> / 0{SAP_MODULES.length}</span></span>{m.tag}
                   </div>
                   <div className="mt-1 text-[19px] font-semibold leading-snug tracking-tight text-navy/45 transition-colors group-data-[active]:text-navy">{m.title}</div>
                   <div className="grid grid-rows-[0fr] transition-all duration-500 group-data-[active]:grid-rows-[1fr]">
@@ -67,7 +69,7 @@ export default function SapA() {
               ))}
             </ol>
           </div>
-          <div className="relative lg:col-span-8">
+          <div className="relative max-lg:order-first lg:col-span-8">
             <div className="relative aspect-[1440/932]">
               {SAP_MODULES.map((m) => {
                 const S = SAP_SCREENS[m.key];
@@ -78,7 +80,7 @@ export default function SapA() {
                 );
               })}
             </div>
-            <p className="mt-3 text-right text-[12px] text-mute">{DATA_NOTE}</p>
+            <p className="mt-3 text-right text-[12px] text-mute max-lg:hidden">{DATA_NOTE}</p>
           </div>
         </div>
       </div>

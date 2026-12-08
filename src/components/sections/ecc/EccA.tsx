@@ -19,8 +19,8 @@ export default function EccA() {
   }, { scope: root });
   const units: [string, number | undefined][] = [["Days", t?.d], ["Hours", t?.h], ["Minutes", t?.m], ["Seconds", t?.s]];
   return (
-    <section ref={root} className="relative overflow-hidden bg-navy py-24 text-white">
-      <div className="relative mx-auto grid max-w-[1320px] items-center gap-14 px-6 lg:grid-cols-2">
+    <section ref={root} className="relative overflow-hidden bg-navy py-20 text-white sm:py-24">
+      <div className="relative mx-auto grid max-w-[1320px] items-center gap-12 px-5 sm:gap-14 sm:px-6 lg:grid-cols-2">
         <div>
           <div data-in className="inline-flex items-center gap-2 rounded-full bg-[#f59e0b]/15 px-3 py-1 text-[12.5px] font-medium text-[#fbbf24] ring-1 ring-[#f59e0b]/30">● Deadline · 31 Dec 2027</div>
           <h2 data-in className="mt-5 text-balance text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[52px]">SAP ECC support ends in 2027. <span className="accent text-glow">Start the move now.</span></h2>
@@ -31,17 +31,17 @@ export default function EccA() {
           </div>
         </div>
         <div>
-          <div className="grid grid-cols-4 gap-3 [perspective:800px]">
+          <div className="grid grid-cols-4 gap-2 [perspective:800px] sm:gap-3">
             {units.map(([l, v]) => (
-              <div data-unit key={l} className="rounded-2xl bg-white/[0.06] p-4 text-center ring-1 ring-white/10 backdrop-blur">
-                <div className="tabular text-[44px] font-semibold leading-none tracking-tight sm:text-[54px]">{v === undefined ? "--" : String(v).padStart(l === "Days" ? 3 : 2, "0")}</div>
-                <div className="mt-2 text-[12px] uppercase tracking-[0.14em] text-white/50">{l}</div>
+              <div data-unit key={l} className="rounded-2xl bg-white/[0.06] px-1 py-4 text-center sm:p-4 ring-1 ring-white/10 backdrop-blur">
+                <div className="tabular text-[30px] font-semibold leading-none tracking-tight min-[400px]:text-[34px] sm:text-[54px]">{v === undefined ? "--" : String(v).padStart(l === "Days" ? 3 : 2, "0")}</div>
+                <div className="mt-2 text-[10px] uppercase tracking-[0.1em] text-white/50 sm:text-[12px] sm:tracking-[0.14em]">{l}</div>
               </div>
             ))}
           </div>
           <div className="relative mt-10">
-            <div data-line className="absolute left-0 right-0 top-[11px] h-[2px] bg-gradient-to-r from-glow to-mint" />
-            <ol className="relative grid grid-cols-4 gap-3">
+            <div data-line className="absolute left-0 right-0 top-[11px] h-[2px] max-sm:hidden bg-gradient-to-r from-glow to-mint" />
+            <ol className="relative grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-3">
               {MIGRATION_STEPS.map((s) => (
                 <li data-step key={s.n}>
                   <span className="block size-6 rounded-full border-[5px] border-navy bg-glow" />
