@@ -4,7 +4,7 @@ import { STATS } from "@/content/site";
 export function Ctas({ dark = true }: { dark?: boolean }) {
   return (
     <div data-hero-cta className="flex flex-wrap items-center gap-3">
-      <Link href="/contact/" className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-[15px] font-medium text-white shadow-[0_12px_40px_-10px_rgba(37,99,235,0.9)] transition hover:bg-[#1d4fd8]">
+      <Link href="/contact/" className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-[15px] font-medium text-white transition hover:bg-[#1d4fd8]">
         Book a consultation <span className="transition-transform group-hover:translate-x-1">→</span>
       </Link>
       <Link href="#sap" className={`inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-medium transition ${dark ? "text-white ring-1 ring-white/20 hover:bg-white/10" : "text-navy ring-1 ring-navy/15 hover:bg-navy/5"}`}>

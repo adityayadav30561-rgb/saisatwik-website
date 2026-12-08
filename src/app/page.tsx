@@ -1,4 +1,3 @@
-import Link from "next/link";
 import HeroB from "@/components/sections/hero/HeroB";
 import TrustA from "@/components/sections/trust/TrustA";
 import SapA from "@/components/sections/sap/SapA";
@@ -10,6 +9,9 @@ import IndustriesA from "@/components/sections/industries/IndustriesA";
 import ProcessC from "@/components/sections/process/ProcessC";
 import LocationsB from "@/components/sections/locations/LocationsB";
 import TestimonialsA from "@/components/sections/testimonials/TestimonialsA";
+import InsightsA from "@/components/sections/insights/InsightsA";
+import FaqA from "@/components/sections/faq/FaqA";
+import CtaA from "@/components/sections/cta/CtaA";
 
 // Homepage: each section is the winning design from /lab.
 export default function Home() {
@@ -26,10 +28,9 @@ export default function Home() {
       <ProcessC />
       <LocationsB />
       <TestimonialsA />
-      <section className="bg-ink px-6 py-24 text-center text-white/60">
-        <p className="text-[15px]">Sections 12–14 are next in the design lab.</p>
-        <Link href="/lab/" className="mt-3 inline-block text-[15px] font-medium text-glow">Open the design lab →</Link>
-      </section>
+      <InsightsA />
+      <FaqA />
+      <CtaA />
     </main>
   );
 }

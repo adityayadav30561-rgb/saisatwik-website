@@ -1,0 +1,40 @@
+"use client";
+import { useRef } from "react";
+import Link from "next/link";
+import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { CONTACT } from "@/content/more";
+import Footer from "@/components/Footer";
+
+/** Variant A: "Statement": a large serif promise revealed line by line, two actions and direct contact, then the footer. */
+export default function CtaA() {
+  const root = useRef<HTMLDivElement>(null);
+  useGSAP(() => {
+    const q = gsap.utils.selector(root);
+    const split = SplitText.create(q("[data-head]")[0], { type: "lines", mask: "lines" });
+    gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 70%" } })
+      .from(split.lines, { yPercent: 110, duration: 1.2, stagger: 0.1, ease: "expo.out" })
+      .from(q("[data-in]"), { y: 30, opacity: 0, duration: 1, stagger: 0.08, ease: "expo.out" }, 0.5)
+      .from(q("[data-rule]"), { scaleX: 0, transformOrigin: "left", duration: 1.4, ease: "expo.inOut" }, 0.4);
+  }, { scope: root });
+  return (
+    <div ref={root}>
+      <section className="bg-ink pb-24 pt-32 text-white">
+        <div className="mx-auto max-w-[1320px] px-6">
+          <h2 data-head className="max-w-[1100px] text-[48px] leading-[1.02] sm:text-[84px]">Tell us where your SAP stands. <span className="accent">We’ll show you the shortest way forward.</span></h2>
+          <div data-rule className="mt-14 h-px bg-white/20" />
+          <div className="mt-10 grid items-start gap-10 md:grid-cols-[1fr_auto]">
+            <div data-in className="flex flex-wrap gap-3">
+              <Link href="/contact/" className="rounded-full bg-white px-7 py-4 text-[16px] font-medium text-ink transition hover:bg-glow hover:text-white">Book a consultation →</Link>
+              <Link href="/services/sap/s4hana-migration/" className="rounded-full px-7 py-4 text-[16px] ring-1 ring-white/25 transition hover:bg-white/10">Free S/4HANA readiness check</Link>
+            </div>
+            <div data-in className="grid grid-cols-2 gap-x-12 gap-y-1 text-[15px]">
+              <span className="text-white/45">Email</span><a href={`mailto:${CONTACT.email}`} className="hover:text-glow">{CONTACT.email}</a>
+              <span className="text-white/45">Phone</span><a href={`tel:${CONTACT.tel}`} className="hover:text-glow">{CONTACT.phone}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <Footer />
+    </div>
+  );
+}

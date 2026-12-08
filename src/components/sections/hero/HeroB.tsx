@@ -56,7 +56,7 @@ export default function HeroB() {
           <div data-screen-wrap className="absolute inset-x-0 top-[80%] mx-auto w-[min(1180px,92vw)] [perspective:1800px]">
             <div data-phone-l className="absolute -left-[10%] top-[16%] z-20 w-[15%]"><Phone src="/screens/app-ayurveda-1.webp" alt="Maharishi Ayurveda app home" /></div>
             <div data-phone-r className="absolute -right-[10%] top-[10%] z-20 w-[15%]"><Phone src="/screens/app-events-dark-2.webp" alt="Event Intelligence app explore" /></div>
-            <div data-screen className="origin-top overflow-hidden rounded-2xl bg-white shadow-[0_-20px_120px_-10px_rgba(59,130,246,0.55)] ring-1 ring-white/20">
+            <div data-screen className="origin-top overflow-hidden rounded-2xl bg-white shadow-[0_40px_100px_-30px_rgba(0,0,0,0.75)] ring-1 ring-white/15">
               <ScaledScreen width={1440} height={900}><EppmGantt /></ScaledScreen>
             </div>
           </div>

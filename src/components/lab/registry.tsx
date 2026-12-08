@@ -31,6 +31,15 @@ import LocationsC from "@/components/sections/locations/LocationsC";
 import TestimonialsA from "@/components/sections/testimonials/TestimonialsA";
 import TestimonialsB from "@/components/sections/testimonials/TestimonialsB";
 import TestimonialsC from "@/components/sections/testimonials/TestimonialsC";
+import InsightsA from "@/components/sections/insights/InsightsA";
+import InsightsB from "@/components/sections/insights/InsightsB";
+import InsightsC from "@/components/sections/insights/InsightsC";
+import FaqA from "@/components/sections/faq/FaqA";
+import FaqB from "@/components/sections/faq/FaqB";
+import FaqC from "@/components/sections/faq/FaqC";
+import CtaA from "@/components/sections/cta/CtaA";
+import CtaB from "@/components/sections/cta/CtaB";
+import CtaC from "@/components/sections/cta/CtaC";
 
 type Variant = { name: string; C: () => React.ReactElement; idea: string };
 export const LAB: Record<string, { name: string; winner?: string; variants: Record<string, Variant> }> = {
@@ -120,6 +129,30 @@ export const LAB: Record<string, { name: string; winner?: string; variants: Reco
       a: { name: "Spotlight quote", C: TestimonialsA, idea: "One big quote at a time with words rising in; a client list with progress bars drives autoplay." },
       b: { name: "Quote wall", C: TestimonialsB, idea: "Two rows of full quotes drift in opposite directions and stop on hover." },
       c: { name: "Card deck", C: TestimonialsC, idea: "A fanned stack of tinted quote cards; the top card tucks behind on next." },
+    },
+  },
+  insights: {
+    name: "12 · Insights", winner: "a",
+    variants: {
+      a: { name: "Editorial index", C: InsightsA, idea: "A lead story with a cover drawn in code, then a ruled index of the other posts with small covers." },
+      b: { name: "Cover rail", C: InsightsB, idea: "Tall cards with drawn covers on a rail that drifts sideways as you scroll down." },
+      c: { name: "Broadsheet", C: InsightsC, idea: "No images: three ruled newspaper columns with big serif headlines and a topic filter." },
+    },
+  },
+  faq: {
+    name: "13 · FAQ", winner: "a",
+    variants: {
+      a: { name: "Sticky accordion", C: FaqA, idea: "Heading and a contact card stay put while a numbered accordion scrolls beside them." },
+      b: { name: "Topic tabs", C: FaqB, idea: "Pick SAP, Services or Working with us; every answer in that topic is shown open." },
+      c: { name: "Ask anything", C: FaqC, idea: "A search box filters questions live and highlights matches, with suggestion chips." },
+    },
+  },
+  cta: {
+    name: "14 · Final CTA & footer", winner: "a",
+    variants: {
+      a: { name: "Statement", C: CtaA, idea: "A large serif promise revealed line by line on dark, two actions and direct contact." },
+      b: { name: "Three ways to start", C: CtaB, idea: "Readiness check, consultant call or hiring: three free first steps as cards." },
+      c: { name: "Write to us", C: CtaC, idea: "The email address is the headline: letters rise in, it underlines on hover." },
     },
   },
 };
