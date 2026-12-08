@@ -40,6 +40,9 @@ import FaqC from "@/components/sections/faq/FaqC";
 import CtaA from "@/components/sections/cta/CtaA";
 import CtaB from "@/components/sections/cta/CtaB";
 import CtaC from "@/components/sections/cta/CtaC";
+import ContactA from "@/components/sections/contact/ContactA";
+import ContactB from "@/components/sections/contact/ContactB";
+import ContactC from "@/components/sections/contact/ContactC";
 
 // Hero B with each candidate background (the layout is fixed; only the backdrop changes).
 const HeroPixels = () => <HeroB bg="pixels" />;
@@ -48,7 +51,8 @@ const HeroPhoto = () => <HeroB bg="photo" />;
 const HeroVideo = () => <HeroB bg="video" />;
 
 type Variant = { name: string; C: () => React.ReactElement; idea: string };
-export const LAB: Record<string, { name: string; winner?: string; variants: Record<string, Variant> }> = {
+/** `page: true` entries are whole pages (header and footer included), shown without lab spacers. */
+export const LAB: Record<string, { name: string; winner?: string; page?: boolean; variants: Record<string, Variant> }> = {
   herobg: {
     name: "1b · Hero background", winner: "d",
     variants: {
@@ -168,6 +172,14 @@ export const LAB: Record<string, { name: string; winner?: string; variants: Reco
       a: { name: "Statement", C: CtaA, idea: "A large serif promise revealed line by line on dark, two actions and direct contact." },
       b: { name: "Three ways to start", C: CtaB, idea: "Readiness check, consultant call or hiring: three free first steps as cards." },
       c: { name: "Write to us", C: CtaC, idea: "The email address is the headline: letters rise in, it underlines on hover." },
+    },
+  },
+  contact: {
+    name: "Page · /contact/", winner: "a", page: true,
+    variants: {
+      a: { name: "Split", C: ContactA, idea: "Light page: the promise, direct lines and next steps stay beside a white form card; offices with live local time below." },
+      b: { name: "Pick a starting point", C: ContactB, idea: "Dark top with four intents (consultant, readiness check, hire, MAVRO) that preselect the form; topic chips; map of the four cities." },
+      c: { name: "Letter", C: ContactC, idea: "One dark page: a large serif line with the live time at head office, direct lines set large, the form beside them." },
     },
   },
 };

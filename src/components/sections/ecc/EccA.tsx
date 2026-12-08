@@ -27,7 +27,7 @@ export default function EccA() {
           <p data-in className="mt-5 max-w-[540px] text-[17px] leading-relaxed text-white/65">Mainstream maintenance for SAP ECC 6.0 stops at the end of 2027. Extended support to 2030 costs extra. Most migrations take 9–18 months, so a 2027 go-live needs a plan this year.</p>
           <div data-in className="mt-8 flex flex-wrap gap-3">
             <Link href="/services/sap/s4hana-migration/" className="rounded-full bg-white px-6 py-3.5 text-[15px] font-medium text-navy transition hover:bg-glow hover:text-white">Plan your S/4HANA migration →</Link>
-            <Link href="/contact/" className="rounded-full px-6 py-3.5 text-[15px] font-medium ring-1 ring-white/25 transition hover:bg-white/10">Free readiness check</Link>
+            <Link href="/contact/?topic=readiness-check" className="rounded-full px-6 py-3.5 text-[15px] font-medium ring-1 ring-white/25 transition hover:bg-white/10">Free readiness check</Link>
           </div>
         </div>
         <div>
