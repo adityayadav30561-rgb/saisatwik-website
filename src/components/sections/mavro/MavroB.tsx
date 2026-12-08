@@ -22,7 +22,6 @@ export default function MavroB() {
   const ys = [60, 130, 200, 270];
   return (
     <section ref={root} className="relative overflow-hidden border-t border-white/10 bg-[linear-gradient(180deg,#0a1530,#050b1a)] py-28 text-white">
-      <div className="grid-bg absolute inset-0 opacity-40" />
       <div className="relative mx-auto grid max-w-[1320px] items-center gap-12 px-6 lg:grid-cols-[0.9fr_1.3fr]">
         <MavroCopy dark />
         <div data-diagram>

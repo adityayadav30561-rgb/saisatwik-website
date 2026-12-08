@@ -35,7 +35,7 @@ export default function WorkC() {
               <div data-cap key={i} className="absolute inset-0">
                 <div className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/50">{s.kind}</div>
                 <div className="mt-2 text-[40px] font-semibold leading-tight tracking-tight">{s.app}</div>
-                <div className="mt-2 font-display text-[30px] italic text-glow">{s.label}</div>
+                <div className="mt-2 font-display text-[30px] text-glow">{s.label}</div>
               </div>
             ))}
           </div>

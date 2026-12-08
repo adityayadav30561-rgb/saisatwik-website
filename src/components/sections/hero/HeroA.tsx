@@ -52,9 +52,6 @@ export default function HeroA() {
 
   return (
     <section ref={root} className="relative isolate min-h-[100svh] overflow-hidden bg-ink text-white">
-      <div className="grid-bg mask-radial absolute inset-0 -z-10" />
-      <div data-glow className="absolute -right-40 top-10 -z-10 size-[720px] rounded-full bg-brand/30 blur-[140px]" />
-      <div className="absolute -left-40 bottom-0 -z-10 size-[520px] rounded-full bg-[#1e3a8a]/40 blur-[120px]" />
       <Header />
       <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-6 pb-16 pt-32 lg:grid-cols-12 lg:pt-36">
         <div className="lg:col-span-5">
@@ -62,7 +59,7 @@ export default function HeroA() {
             <span className="size-1.5 animate-pulse rounded-full bg-mint" />{HERO.eyebrow}<span className="text-white/35">·</span>{HERO.regions.join(" · ")}
           </div>
           <h1 data-hero-title className="text-balance text-[52px] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-[64px] xl:text-[72px]">
-            SAP that runs the business. <span className="font-display font-normal italic tracking-[-0.01em] text-glow">Software</span> that grows it.
+            SAP that runs the business. <span className="accent tracking-[-0.01em] text-glow">Software</span> that grows it.
           </h1>
           <p data-hero-sub className="mt-6 max-w-[520px] text-[17px] leading-relaxed text-white/65">{HERO.sub}</p>
           <div className="mt-8"><Ctas /></div>

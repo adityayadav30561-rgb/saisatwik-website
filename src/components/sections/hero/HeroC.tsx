@@ -60,8 +60,6 @@ export default function HeroC() {
 
   return (
     <section ref={root} className="relative isolate min-h-[100svh] overflow-hidden bg-paper text-ink">
-      <div className="grid-bg-light mask-radial absolute inset-0 -z-10" />
-      <div className="absolute -right-20 top-20 -z-10 size-[600px] rounded-full bg-brand/15 blur-[120px]" />
       <Header tone="light" />
       <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-6 pb-16 pt-36 lg:grid-cols-2">
         <div>
@@ -72,7 +70,7 @@ export default function HeroC() {
           <div className="mt-5 flex items-center gap-3 text-[26px] font-medium tracking-tight text-navy/70">
             We deliver
             <span className="relative inline-block h-[44px] min-w-[320px] overflow-hidden align-bottom">
-              {WORDS.map((w) => <span data-word key={w} className="absolute left-0 top-0 whitespace-nowrap font-display text-[34px] leading-[44px] italic text-brand">{w}</span>)}
+              {WORDS.map((w) => <span data-word key={w} className="absolute left-0 top-0 whitespace-nowrap font-display text-[34px] leading-[44px] text-brand">{w}</span>)}
             </span>
           </div>
           <p data-hero-sub className="mt-6 max-w-[540px] text-[17px] leading-relaxed text-mute">{HERO.sub}</p>

@@ -53,7 +53,7 @@ export default function EccB() {
         <div data-paths className="mt-16 grid gap-5 md:grid-cols-3">
           {MIGRATION_PATHS.map((p, i) => (
             <div data-path key={p.name} className="rounded-3xl bg-white p-7 ring-1 ring-navy/[0.07]">
-              <div className="flex items-center justify-between"><span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand">{p.sub}</span><span className="font-display text-[34px] italic text-navy/20">0{i + 1}</span></div>
+              <div className="flex items-center justify-between"><span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand">{p.sub}</span><span className="font-display text-[34px] text-navy/20">0{i + 1}</span></div>
               <h3 className="mt-2 text-[24px] font-semibold tracking-tight text-navy">{p.name}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-mute">{p.body}</p>
             </div>

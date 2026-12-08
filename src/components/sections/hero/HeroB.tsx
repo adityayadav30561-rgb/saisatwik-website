@@ -39,8 +39,6 @@ export default function HeroB() {
 
   return (
     <section ref={root} className="relative isolate overflow-clip bg-ink text-white">
-      <div className="absolute inset-x-0 top-0 -z-10 h-[900px] bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(37,99,235,0.45),transparent_70%)]" />
-      <div className="grid-bg mask-fade-b absolute inset-x-0 top-0 -z-10 h-[900px] opacity-70" />
       <Header />
       <div data-scroll-zone className="relative h-[200vh]">
         <div className="sticky top-0 flex h-[100svh] flex-col items-center overflow-hidden pt-28">
@@ -49,7 +47,7 @@ export default function HeroB() {
               <span className="size-1.5 rounded-full bg-mint" />{HERO.eyebrow} · {HERO.regions.join(" · ")}
             </div>
             <h1 data-hero-title className="text-balance text-[48px] font-semibold leading-[1.0] tracking-[-0.04em] sm:text-[64px] xl:text-[80px]">
-              SAP that runs the business. <span className="font-display font-normal italic tracking-[-0.01em] text-glow">Software</span> that grows it.
+              SAP that runs the business. <span className="accent tracking-[-0.01em] text-glow">Software</span> that grows it.
             </h1>
             <p data-hero-sub className="mx-auto mt-5 max-w-[640px] text-[17px] leading-relaxed text-white/65">{HERO.sub}</p>
             <div className="mt-7 flex justify-center"><Ctas /></div>

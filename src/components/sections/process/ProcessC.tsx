@@ -30,7 +30,6 @@ export default function ProcessC() {
   const p = PHASES[i];
   return (
     <section ref={root} className="relative overflow-hidden bg-navy py-28 text-white">
-      <div className="grid-bg absolute inset-0 opacity-40" />
       <div className="relative mx-auto max-w-[1320px] px-6">
         <ProcessIntro dark />
         <div className="mt-14 grid gap-5 lg:grid-cols-[1.55fr_1fr]">

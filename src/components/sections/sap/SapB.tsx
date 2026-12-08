@@ -31,7 +31,6 @@ export default function SapB() {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-ink pt-28 text-white">
-      <div className="absolute left-1/2 top-0 h-[600px] w-[1200px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.35),transparent_65%)]" />
       <div className="relative mx-auto max-w-[1320px] px-6"><SectionIntro dark /></div>
       <div data-pin className="relative flex h-[100svh] flex-col justify-center">
         <div data-track className="flex w-max gap-10 pl-[max(24px,calc((100vw-1320px)/2+24px))] pr-24">
@@ -43,7 +42,7 @@ export default function SapB() {
                   <ScaledScreen width={1440} height={900}><S /></ScaledScreen>
                 </div>
                 <div data-cap className="mt-6 grid grid-cols-[auto_1fr_auto] items-start gap-6">
-                  <span className="font-display text-[56px] italic leading-none text-white/25">0{i + 1}</span>
+                  <span className="font-display text-[56px] leading-none text-white/25">0{i + 1}</span>
                   <div>
                     <div className="text-[13px] font-semibold uppercase tracking-[0.14em] text-glow">{m.tag}</div>
                     <h3 className="mt-1 text-[24px] font-semibold tracking-tight">{m.title}</h3>

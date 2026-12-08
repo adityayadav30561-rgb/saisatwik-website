@@ -38,7 +38,6 @@ export default function TestimonialsB() {
   const rows = [TESTIMONIALS.slice(0, 3), TESTIMONIALS.slice(3)];
   return (
     <section ref={root} className="relative overflow-hidden bg-ink py-28 text-white">
-      <div className="absolute left-1/2 top-0 h-[400px] w-[900px] -translate-x-1/2 rounded-full bg-brand/20 blur-[140px]" />
       <div className="relative px-6"><TestiIntro dark center /></div>
       <div className="relative mt-16 space-y-5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
         {rows.map((r, k) => (

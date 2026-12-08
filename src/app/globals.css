@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+  --font-display: var(--font-head);
 }
 
 @theme {
@@ -18,15 +18,15 @@
   --color-paper: #f7f8fb;
   --color-line: #e6e9f0;
   --color-mute: #5b6478;
-  /* SAP Fiori Horizon-like tokens, used only inside SAP screen mock-ups */
-  --color-fiori-bg: #f5f6f7;
-  --color-fiori-brand: #0070f2;
-  --color-fiori-text: #1d2d3e;
-  --color-fiori-sub: #556b82;
-  --color-fiori-line: #e5e9ee;
-  --color-fiori-pos: #188918;
-  --color-fiori-crit: #e76500;
-  --color-fiori-neg: #d20a0a;
+  /* SAP Fiori 2.0 (Belize) tokens, used only inside SAP screen mock-ups */
+  --color-fiori-bg: #f7f7f7;
+  --color-fiori-brand: #0a6ed1;
+  --color-fiori-text: #32363a;
+  --color-fiori-sub: #6a6d70;
+  --color-fiori-line: #e5e5e5;
+  --color-fiori-pos: #2b7d2b;
+  --color-fiori-crit: #e9730c;
+  --color-fiori-neg: #bb0000;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -37,21 +37,16 @@ html.lenis, html.lenis body { height: auto; }
 
 body { background: #fff; color: var(--color-ink); font-family: var(--font-sans), system-ui, sans-serif; }
 
+/* Unlayered, so these win over utility classes: every h1/h2 is set in the display serif. */
+h1, h2 { font-family: var(--font-head), Georgia, serif; font-weight: 440; letter-spacing: -0.018em; font-optical-sizing: auto; }
+/* Second half of a headline: same face, quieter tone. */
+.accent { color: color-mix(in oklab, currentColor 52%, transparent); }
+/* Type inside SAP mock-ups: SAP's "72" where installed, otherwise Arial, as SAP itself falls back. */
+.sap-ui { font-family: "72", "72full", Arial, Helvetica, sans-serif; letter-spacing: 0; }
+.sap-ui h1, .sap-ui h2 { font-family: inherit; letter-spacing: 0; }
+
 .text-balance { text-wrap: balance; }
-.grid-bg {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-.grid-bg-light {
-  background-image:
-    linear-gradient(to right, rgb(16 36 79 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(16 36 79 / 0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
 .mask-fade-b { mask-image: linear-gradient(to bottom, #000 60%, transparent); }
-.mask-radial { mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); }
 .split-line { overflow: hidden; padding-bottom: 0.08em; }
 .tabular { font-variant-numeric: tabular-nums; }
 

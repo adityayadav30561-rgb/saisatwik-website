@@ -6,7 +6,7 @@ export function MavroCopy({ dark = false }: { dark?: boolean }) {
     <div data-in-head>
       <div className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-[12.5px] font-medium ring-1 ${dark ? "bg-white/5 text-white/70 ring-white/15" : "bg-brand/5 text-brand ring-brand/20"}`}>Our product · MAVRO</div>
       <h2 className={`mt-5 text-balance text-[40px] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-[50px] ${dark ? "text-white" : "text-navy"}`}>
-        {MAVRO.tagline.replace("for Indian businesses", "")}<span className="font-display font-normal italic">for Indian businesses.</span>
+        {MAVRO.tagline.replace("for Indian businesses", "")}<span className="accent">for Indian businesses.</span>
       </h2>
       <p className={`mt-5 max-w-[520px] text-[17px] leading-relaxed ${dark ? "text-white/60" : "text-mute"}`}>{MAVRO.body}</p>
       <ul className="mt-6 space-y-2.5">

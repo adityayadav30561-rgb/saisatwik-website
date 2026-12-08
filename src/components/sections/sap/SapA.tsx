@@ -35,7 +35,7 @@ export default function SapA() {
     });
     for (let i = 1; i < n; i++) {
       tl.to(screens[i], { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 1 }, i - 1)
-        .to(screens[i - 1], { scale: 0.94, filter: "brightness(0.85)", ease: "power2.inOut", duration: 1 }, i - 1);
+        .fromTo(screens[i - 1], { scale: 1, filter: "brightness(1)" }, { scale: 0.94, filter: "brightness(0.9)", ease: "power2.inOut", duration: 1, immediateRender: false }, i - 1);
     }
     tl.to(q("[data-progress]"), { scaleY: 1, ease: "none", duration: n - 1 }, 0);
 

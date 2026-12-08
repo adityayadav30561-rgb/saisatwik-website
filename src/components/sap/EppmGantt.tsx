@@ -41,7 +41,7 @@ export default function EppmGantt() {
           </div>
         </div>
 
-        <div className="mt-4 flex min-h-0 flex-1 overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_2px_6px_rgba(34,53,72,0.08)]">
+        <div className="mt-4 flex min-h-0 flex-1 overflow-hidden rounded-[4px] bg-white shadow-[0_0_0_1px_#dcdcdc,0_1px_2px_rgba(0,0,0,0.06)]">
           <div className="w-[560px] shrink-0 border-r border-fiori-line">
             <div className="grid h-[44px] grid-cols-[1fr_110px_60px] items-center border-b border-fiori-line px-4 text-[11.5px] font-semibold text-fiori-sub">
               <span>WBS element / Activity</span><span>Responsible</span><span className="text-right">POC</span>
@@ -88,7 +88,7 @@ export default function EppmGantt() {
                 </div>
               );
             })}
-            <div className="absolute bottom-3 right-4 flex gap-4 rounded-lg bg-white/90 px-3 py-1.5 text-[11px] text-fiori-sub shadow-sm">
+            <div className="absolute bottom-3 right-4 flex gap-4 rounded-[4px] bg-white/90 px-3 py-1.5 text-[11px] text-fiori-sub shadow-sm">
               <span className="flex items-center gap-1.5"><span className="h-2.5 w-5 rounded-sm bg-fiori-brand" />Progress</span>
               <span className="flex items-center gap-1.5"><span className="h-2.5 w-5 rounded-sm bg-fiori-neg" />Critical path</span>
               <span className="flex items-center gap-1.5"><span className="size-2.5 rotate-45 bg-fiori-text" />Milestone</span>

@@ -23,7 +23,7 @@ export default function ProcessB() {
         <div data-strip className="mt-12 flex w-max gap-5 pl-[max(24px,calc((100vw-1320px)/2+24px))] pr-6">
           {PHASES.map((p, i) => (
             <article key={p.k} className="relative flex h-[340px] w-[400px] shrink-0 flex-col rounded-[28px] bg-white/[0.05] p-8 ring-1 ring-white/10">
-              <div className="flex items-center justify-between"><span className="font-display text-[64px] italic leading-none text-glow/80">{i + 1}</span><span className="rounded-full bg-white/10 px-3 py-1 font-mono text-[12px] text-white/70">{p.w}</span></div>
+              <div className="flex items-center justify-between"><span className="font-display text-[64px] leading-none text-glow/80">{i + 1}</span><span className="rounded-full bg-white/10 px-3 py-1 font-mono text-[12px] text-white/70">{p.w}</span></div>
               <h3 className="mt-5 text-[28px] font-semibold tracking-tight">{p.t}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-white/60">{p.d}</p>
               <div className="mt-auto flex flex-wrap gap-2">{p.out.map((o) => <span key={o} className="rounded-full bg-glow/15 px-3 py-1 text-[12.5px] text-glow">{o}</span>)}</div>

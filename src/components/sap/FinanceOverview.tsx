@@ -27,9 +27,9 @@ export default function FinanceOverview() {
           <div className="relative mx-5 mt-3 flex-1">
             <svg viewBox="0 0 560 190" className="h-full w-full overflow-visible" preserveAspectRatio="none">
               {[0, 1, 2, 3].map((i) => <line key={i} x1="0" x2="560" y1={i * 56} y2={i * 56} stroke="#eef0f3" />)}
-              <defs><linearGradient id="cashg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#0070f2" stopOpacity="0.22" /><stop offset="1" stopColor="#0070f2" stopOpacity="0" /></linearGradient></defs>
+              <defs><linearGradient id="cashg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#0a6ed1" stopOpacity="0.22" /><stop offset="1" stopColor="#0a6ed1" stopOpacity="0" /></linearGradient></defs>
               <path d={`${lp} L560,170 L0,170 Z`} fill="url(#cashg)" />
-              <path d={lp} pathLength={1} strokeDasharray="1" data-draw fill="none" stroke="#0070f2" strokeWidth="2.5" />
+              <path d={lp} pathLength={1} strokeDasharray="1" data-draw fill="none" stroke="#0a6ed1" strokeWidth="2.5" />
               <line x1={(8 / 12) * 560} x2={(8 / 12) * 560} y1="0" y2="170" stroke="#556b82" strokeDasharray="4 4" />
               <text x={(8 / 12) * 560 + 6} y="12" fontSize="11" fill="#556b82">Forecast →</text>
             </svg>
@@ -74,7 +74,7 @@ export default function FinanceOverview() {
               ["100004494", "Depreciation run – November", "3.07M", "System", <Status key="e" tone="info">Auto-posted</Status>],
               ["100004490", "Advance payment – Siemens Mobility", "6.40M", "F. Al-Harbi", <Status key="f" tone="neg">Query raised</Status>],
             ].map((r) => (
-              <div data-row key={r[0] as string} className="grid grid-cols-[120px_1fr_90px_110px_150px] items-center rounded-lg px-3 py-2 text-[12.5px] odd:bg-[#fafbfc]">
+              <div data-row key={r[0] as string} className="grid grid-cols-[120px_1fr_90px_110px_150px] items-center rounded-[4px] px-3 py-2 text-[12.5px] odd:bg-[#fafbfc]">
                 <span className="font-mono text-fiori-brand">{r[0]}</span><span>{r[1]}</span><span className="tabular text-right font-semibold">{r[2]}</span><span className="pl-4 text-fiori-sub">{r[3]}</span><span className="text-right">{r[4]}</span>
               </div>
             ))}

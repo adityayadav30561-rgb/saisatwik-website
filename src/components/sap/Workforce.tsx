@@ -52,7 +52,7 @@ export default function Workforce() {
               ["LR", "Lina Al-Rashid", "Iqama renewal · 21 Dec", "neg", "Expiring"],
               ["JM", "John Mathews", "Overtime · Week 49", "neutral", "3 days"],
             ].map(([i, n, d, t, s]) => (
-              <div data-row key={n} className="flex items-center gap-3 rounded-lg px-3 py-2 text-[12.5px] odd:bg-[#fafbfc]">
+              <div data-row key={n} className="flex items-center gap-3 rounded-[4px] px-3 py-2 text-[12.5px] odd:bg-[#fafbfc]">
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#e1f4ff] text-[11px] font-semibold text-fiori-brand">{i}</span>
                 <div className="min-w-0 flex-1"><div className="font-semibold">{n}</div><div className="truncate text-fiori-sub">{d}</div></div>
                 <Status tone={t as "crit"}>{s}</Status>
@@ -65,7 +65,7 @@ export default function Workforce() {
             {[["Applied", 412], ["Screened", 168], ["Interviewed", 74], ["Offered", 19], ["Hired", 12]].map(([l, v], i) => (
               <div key={l as string} data-row className="flex-1">
                 <div className="flex items-baseline justify-between text-[12.5px]"><span className="text-fiori-sub">{l}</span><span className="tabular text-[18px] font-light">{v}</span></div>
-                <div className="mt-1.5 h-[46px] overflow-hidden rounded-lg bg-[#eff1f2]"><div data-grow-x className="h-full rounded-lg" style={{ width: `${Math.max(8, ((v as number) / 412) * 100)}%`, background: `rgba(0,112,242,${1 - i * 0.15})` }} /></div>
+                <div className="mt-1.5 h-[46px] overflow-hidden rounded-[4px] bg-[#eff1f2]"><div data-grow-x className="h-full rounded-[4px]" style={{ width: `${Math.max(8, ((v as number) / 412) * 100)}%`, background: `rgba(0,112,242,${1 - i * 0.15})` }} /></div>
               </div>
             ))}
           </div>

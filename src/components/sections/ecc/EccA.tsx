@@ -20,12 +20,10 @@ export default function EccA() {
   const units: [string, number | undefined][] = [["Days", t?.d], ["Hours", t?.h], ["Minutes", t?.m], ["Seconds", t?.s]];
   return (
     <section ref={root} className="relative overflow-hidden bg-navy py-24 text-white">
-      <div className="grid-bg absolute inset-0 opacity-50" />
-      <div className="absolute -left-20 top-1/2 size-[500px] -translate-y-1/2 rounded-full bg-brand/30 blur-[140px]" />
       <div className="relative mx-auto grid max-w-[1320px] items-center gap-14 px-6 lg:grid-cols-2">
         <div>
           <div data-in className="inline-flex items-center gap-2 rounded-full bg-[#f59e0b]/15 px-3 py-1 text-[12.5px] font-medium text-[#fbbf24] ring-1 ring-[#f59e0b]/30">● Deadline · 31 Dec 2027</div>
-          <h2 data-in className="mt-5 text-balance text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[52px]">SAP ECC support ends in 2027. <span className="font-display font-normal italic text-glow">Start the move now.</span></h2>
+          <h2 data-in className="mt-5 text-balance text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[52px]">SAP ECC support ends in 2027. <span className="accent text-glow">Start the move now.</span></h2>
           <p data-in className="mt-5 max-w-[540px] text-[17px] leading-relaxed text-white/65">Mainstream maintenance for SAP ECC 6.0 stops at the end of 2027. Extended support to 2030 costs extra. Most migrations take 9–18 months, so a 2027 go-live needs a plan this year.</p>
           <div data-in className="mt-8 flex flex-wrap gap-3">
             <Link href="/services/sap/s4hana-migration/" className="rounded-full bg-white px-6 py-3.5 text-[15px] font-medium text-navy transition hover:bg-glow hover:text-white">Plan your S/4HANA migration →</Link>
