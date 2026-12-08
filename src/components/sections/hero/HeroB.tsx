@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { gsap, SplitText, useGSAP, animateScreen } from "@/lib/gsap";
+import { gsap, ScrollTrigger, SplitText, useGSAP, animateScreen } from "@/lib/gsap";
 import Header from "@/components/Header";
 import ScaledScreen from "@/components/ui/ScaledScreen";
 import { Phone } from "@/components/ui/Frames";
@@ -29,14 +29,17 @@ export default function HeroB({ bg = "video" }: { bg?: HeroBg } = {}) {
 
     const scrub = gsap.timeline({ scrollTrigger: { trigger: q("[data-scroll-zone]")[0], start: "top top", end: "bottom bottom", scrub: 1 } });
     scrub.fromTo(q("[data-screen]"), { rotateX: 32, scale: 0.84 }, { rotateX: 0, scale: 1, ease: "none" }, 0)
-      .to(q("[data-screen-wrap]"), { y: () => -window.innerHeight * 0.62, ease: "none" }, 0)
+      .to(q("[data-screen-wrap]"), { y: () => -window.innerHeight * 0.6, ease: "none" }, 0)
       .to(q("[data-hero-copy]"), { opacity: 0, y: -120, scale: 0.96, ease: "none", duration: 0.45 }, 0)
       .fromTo(q("[data-phone-l]"), { x: -160, opacity: 0, rotate: -12 }, { x: 0, opacity: 1, rotate: -6, ease: "power2.out" }, 0.25)
       .fromTo(q("[data-phone-r]"), { x: 160, opacity: 0, rotate: 12 }, { x: 0, opacity: 1, rotate: 6, ease: "power2.out" }, 0.3)
     ;
-    const statsTl = gsap.timeline({ scrollTrigger: { trigger: q("[data-stats-bar]")[0], start: "top 90%" } });
-    statsTl.from(q("[data-stat]"), { y: 30, opacity: 0, duration: 0.9, stagger: 0.08, ease: "expo.out" }, 0);
+    // Stats take the headline's place once it has faded and the screens fill the view; numbers count up once.
+    scrub.fromTo(q("[data-stats-top]"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "power2.out", duration: 0.25 }, 0.5);
+    const statsTl = gsap.timeline({ paused: true });
+    statsTl.from(q("[data-stat]"), { y: 20, opacity: 0, duration: 0.8, stagger: 0.08, ease: "expo.out" }, 0);
     countStats(el, statsTl, 0);
+    ScrollTrigger.create({ trigger: q("[data-scroll-zone]")[0], start: "top top", end: "bottom bottom", onUpdate: (st) => { if (st.progress > 0.62 && !statsTl.isActive() && statsTl.progress() === 0) statsTl.play(); } });
     return () => split.revert();
   }, { scope: root });
 
@@ -60,6 +63,8 @@ export default function HeroB({ bg = "video" }: { bg?: HeroBg } = {}) {
             <div className="mt-7 flex justify-center"><Ctas /></div>
           </div>
 
+          <div data-stats-top className="pointer-events-none absolute inset-x-0 top-[6vh] z-30 mx-auto w-[min(1100px,90vw)] opacity-0"><Stats /></div>
+
           <div data-screen-wrap className="absolute inset-x-0 top-[80%] mx-auto w-[min(1180px,92vw)] [perspective:1800px]">
             <div data-phone-l className="absolute -left-[10%] top-[16%] z-20 w-[15%]"><Phone src="/screens/app-ayurveda-1.webp" alt="Maharishi Ayurveda app home" /></div>
             <div data-phone-r className="absolute -right-[10%] top-[10%] z-20 w-[15%]"><Phone src="/screens/app-events-dark-2.webp" alt="Event Intelligence app explore" /></div>
@@ -69,7 +74,6 @@ export default function HeroB({ bg = "video" }: { bg?: HeroBg } = {}) {
           </div>
         </div>
       </div>
-      <div data-stats-bar className="relative mx-auto max-w-[1100px] px-6 pb-24 pt-10"><Stats /></div>
     </section>
   );
 }
