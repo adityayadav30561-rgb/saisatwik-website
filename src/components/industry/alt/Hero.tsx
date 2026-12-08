@@ -36,7 +36,6 @@ export function IndustryHeroB({ page }: { page: IndustryPage }) {
     const { split, tl } = intro(q);
     tl.fromTo(q("[data-bg]"), { scale: 1.15 }, { scale: 1, duration: 2.2, ease: "power3.out" }, 0)
       .from(q("[data-shot]"), { y: 100, opacity: 0, duration: 1.4 }, 0.5)
-      .from(q("[data-chip]"), { x: 30, opacity: 0, duration: 0.8, stagger: 0.12 }, 0.9)
       .from(q("[data-fact]"), { y: 20, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.8);
     animateScreen(q("[data-screen]")[0], tl, 1);
     gsap.to(q("[data-bgwrap]"), { yPercent: 18, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
@@ -55,7 +54,7 @@ export function IndustryHeroB({ page }: { page: IndustryPage }) {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 to-ink/10" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/70 to-transparent" />
         <Header />
-        <div className="relative mx-auto grid min-h-[640px] max-w-[1320px] gap-10 px-5 pb-48 pt-28 sm:min-h-[760px] sm:px-6 sm:pb-56 sm:pt-32 lg:grid-cols-[1.25fr_0.75fr]">
+        <div className="relative mx-auto grid min-h-[640px] max-w-[1320px] px-5 pb-48 pt-28 sm:min-h-[760px] sm:px-6 sm:pb-56 sm:pt-32">
           <div>
             <Crumbs page={page} />
             <div className="mt-12"><Eyebrow page={page} /></div>
@@ -63,7 +62,6 @@ export function IndustryHeroB({ page }: { page: IndustryPage }) {
             <p data-in className="mt-6 max-w-[560px] text-[17px] leading-relaxed text-white/75">{page.hero.sub}</p>
             <div className="mt-9"><Actions page={page} /></div>
           </div>
-          <Chips page={page} className="hidden items-end self-end lg:flex" />
         </div>
       </div>
 
