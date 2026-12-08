@@ -12,6 +12,8 @@ import { RelatedB, RelatedC } from "@/components/sap-page/alt/Related";
 import { FaqB as SapFaqB, FaqC as SapFaqC } from "@/components/sap-page/alt/Faq";
 import { sapPage } from "@/content/sap-pages";
 import SapPageView from "@/components/sap-page/SapPageView";
+import IndustryView from "@/components/industry/IndustryView";
+import { industryPage } from "@/content/industries";
 import HeroA from "@/components/sections/hero/HeroA";
 import HeroB from "@/components/sections/hero/HeroB";
 import HeroC from "@/components/sections/hero/HeroC";
@@ -72,6 +74,12 @@ const SapPageC = () => <SapPageView page={Eppm} hero="c" />;
 type SP = (p: { page: typeof Eppm }) => React.ReactElement;
 const on = (C: SP) => function SapSection() { return <C page={Eppm} />; };
 
+// Industry page template, shown with the Construction page, one variant per hero design.
+const Construction = industryPage("construction")!;
+const IndPageA = () => <IndustryView page={Construction} hero="a" />;
+const IndPageB = () => <IndustryView page={Construction} hero="b" />;
+const IndPageC = () => <IndustryView page={Construction} hero="c" />;
+
 type Variant = { name: string; C: () => React.ReactElement; idea: string };
 /** `page: true` entries are whole pages (header and footer included), shown without lab spacers. */
 export const LAB: Record<string, { name: string; winner?: string; page?: boolean; variants: Record<string, Variant> }> = {
@@ -90,6 +98,14 @@ export const LAB: Record<string, { name: string; winner?: string; page?: boolean
       a: { name: "Dark stage", C: SapPageA, idea: "Like the homepage hero: dark, headline and facts, the main SAP screen tilting flat as you scroll into a white page." },
       b: { name: "Light split", C: SapPageB, idea: "Paper background, copy left, the SAP screen in perspective on the right, facts below." },
       c: { name: "Editorial", C: SapPageC, idea: "White page, large headline, facts row, the SAP screen full width in a paper tray." },
+    },
+  },
+  industrypage: {
+    name: "Industry page · 1 · Hero", winner: "a", page: true,
+    variants: {
+      a: { name: "Photo card", C: IndPageA, idea: "Dark page; copy left, a navy-graded photo on the right with an SAP screen overlapping its corner and status chips on top; facts row below." },
+      b: { name: "Full bleed", C: IndPageB, idea: "The photo fills the first screen behind a large headline; the SAP screen floats over its bottom edge into the white page, with the facts beside it." },
+      c: { name: "Collage", C: IndPageC, idea: "Light page; copy and facts left; two photos and the SAP screen overlap like a pinned board on the right, each layer drifting at its own speed." },
     },
   },
   "sap-problems": {

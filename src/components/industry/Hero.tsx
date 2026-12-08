@@ -11,6 +11,50 @@ import type { IndustryPage } from "@/content/industries";
 
 const TONE = { pos: "bg-emerald-500", warn: "bg-amber-500", neg: "bg-red-500" } as const;
 
+export function Crumbs({ page, dark = true }: { page: IndustryPage; dark?: boolean }) {
+  const c = dark ? "hover:text-white" : "hover:text-navy";
+  return (
+    <nav aria-label="Breadcrumb" data-in className={`flex flex-wrap items-center gap-2 text-[13px] ${dark ? "text-white/45" : "text-mute"}`}>
+      <Link href="/" className={c}>Home</Link><span aria-hidden>/</span>
+      <Link href="/industries/" className={c}>Industries</Link><span aria-hidden>/</span>
+      <span aria-current="page" className={dark ? "text-white/80" : "text-navy"}>{page.name}</span>
+    </nav>
+  );
+}
+
+/** Fiori-style status labels floated over the photo. */
+export function Chips({ page, className = "" }: { page: IndustryPage; className?: string }) {
+  return (
+    <ul className={`flex flex-col gap-2 ${className}`}>
+      {page.hero.chips.map((c) => (
+        <li data-chip key={c.k} className="flex items-center gap-2.5 rounded-[10px] bg-white/95 px-3 py-2 text-[12px] text-fiori-text shadow-[0_12px_30px_-12px_rgba(0,0,0,0.5)] backdrop-blur sm:text-[13px]">
+          <span className={`size-2 shrink-0 rounded-full ${c.tone ? TONE[c.tone] : "bg-fiori-brand"}`} />
+          <span className="text-fiori-sub">{c.k}</span>
+          <span className="font-semibold">{c.v}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Eyebrow({ page, dark = true }: { page: IndustryPage; dark?: boolean }) {
+  return (
+    <div data-in className={`flex items-center gap-3 text-[13px] font-medium uppercase tracking-[0.18em] ${dark ? "text-white/60" : "text-mute"}`}>
+      <span className={`grid size-9 place-items-center rounded-[10px] ring-1 ${dark ? "ring-white/15" : "ring-navy/10"}`} style={{ color: page.tint, background: `${page.tint}1f` }}><Glyph n={page.icon} className="size-[18px]" /></span>
+      {page.hero.eyebrow}
+    </div>
+  );
+}
+
+export function Actions({ page, dark = true }: { page: IndustryPage; dark?: boolean }) {
+  return (
+    <div data-in className="flex flex-wrap gap-3">
+      <Link href={`/contact/?topic=${page.topic}`} className={`rounded-full px-6 py-3.5 text-[15.5px] font-medium transition ${dark ? "bg-white text-ink hover:bg-glow hover:text-white" : "bg-brand text-white hover:bg-navy"}`}>Talk to an industry lead →</Link>
+      <a href="#screens" className={`rounded-full px-6 py-3.5 text-[15.5px] ring-1 transition ${dark ? "text-white ring-white/25 hover:bg-white/10" : "text-navy ring-navy/20 hover:bg-navy/5"}`}>See it in SAP ↓</a>
+    </div>
+  );
+}
+
 /** Dark hero: copy on the left; on the right a photo graded toward navy, an SAP screen overlapping it, and live-looking status chips. */
 export default function IndustryHero({ page }: { page: IndustryPage }) {
   const root = useRef<HTMLElement>(null);
@@ -34,24 +78,14 @@ export default function IndustryHero({ page }: { page: IndustryPage }) {
     <section ref={root} className="relative overflow-clip bg-ink text-white">
       <Header />
       <div className="mx-auto max-w-[1320px] px-5 pb-16 pt-28 sm:px-6 sm:pb-24 sm:pt-32">
-        <nav aria-label="Breadcrumb" data-in className="flex flex-wrap items-center gap-2 text-[13px] text-white/45">
-          <Link href="/" className="hover:text-white">Home</Link><span aria-hidden>/</span>
-          <Link href="/industries/" className="hover:text-white">Industries</Link><span aria-hidden>/</span>
-          <span aria-current="page" className="text-white/80">{page.name}</span>
-        </nav>
+        <Crumbs page={page} />
 
         <div className="mt-10 grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           <div>
-            <div data-in className="flex items-center gap-3 text-[13px] font-medium uppercase tracking-[0.18em] text-white/60">
-              <span className="grid size-9 place-items-center rounded-[10px] ring-1 ring-white/15" style={{ color: page.tint, background: `${page.tint}1f` }}><Glyph n={page.icon} className="size-[18px]" /></span>
-              {page.hero.eyebrow}
-            </div>
+            <Eyebrow page={page} />
             <h1 data-title className="mt-6 text-balance text-[42px] leading-[1.03] sm:text-[62px]">{page.hero.h1[0]} <span className="accent text-glow">{page.hero.h1[1]}</span></h1>
             <p data-in className="mt-6 max-w-[560px] text-[17px] leading-relaxed text-white/65">{page.hero.sub}</p>
-            <div data-in className="mt-9 flex flex-wrap gap-3">
-              <Link href={`/contact/?topic=${page.topic}`} className="rounded-full bg-white px-6 py-3.5 text-[15.5px] font-medium text-ink transition hover:bg-glow hover:text-white">Talk to an industry lead →</Link>
-              <a href="#screens" className="rounded-full px-6 py-3.5 text-[15.5px] text-white ring-1 ring-white/25 transition hover:bg-white/10">See it in SAP ↓</a>
-            </div>
+            <div className="mt-9"><Actions page={page} /></div>
           </div>
 
           <div className="relative pb-16 sm:pb-20 lg:pb-10 lg:pl-10">
@@ -63,15 +97,7 @@ export default function IndustryHero({ page }: { page: IndustryPage }) {
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
             </div>
 
-            <ul className="absolute right-3 top-3 flex max-w-[62%] flex-col items-end gap-2 sm:right-5 sm:top-5">
-              {page.hero.chips.map((c) => (
-                <li data-chip key={c.k} className="flex items-center gap-2.5 rounded-[10px] bg-white/95 px-3 py-2 text-[12px] text-fiori-text shadow-[0_12px_30px_-12px_rgba(0,0,0,0.5)] backdrop-blur sm:text-[13px]">
-                  <span className={`size-2 shrink-0 rounded-full ${c.tone ? TONE[c.tone] : "bg-fiori-brand"}`} />
-                  <span className="text-fiori-sub">{c.k}</span>
-                  <span className="font-semibold">{c.v}</span>
-                </li>
-              ))}
-            </ul>
+            <Chips page={page} className="absolute right-3 top-3 max-w-[62%] items-end sm:right-5 sm:top-5" />
 
             <div data-shot className="absolute -bottom-2 left-3 w-[64%] sm:left-5 lg:-left-4 lg:bottom-0 lg:w-[58%]">
               <div className="overflow-hidden rounded-[10px] bg-white shadow-[0_30px_70px_-20px_rgba(0,0,0,0.7)] ring-1 ring-white/20">
