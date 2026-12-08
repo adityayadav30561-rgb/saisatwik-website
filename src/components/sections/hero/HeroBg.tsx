@@ -94,3 +94,30 @@ export function PhotoField() {
     </div>
   );
 }
+
+/**
+ * "Video": the montage from the current saisatwik.com homepage (compressed, greyscale, muted),
+ * graded into brand navy. A soft scrim sits behind the headline only, so the footage stays visible elsewhere.
+ * Pauses off-screen; shows the poster still for reduced-motion visitors.
+ */
+export function VideoField() {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current!;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); v.removeAttribute("autoplay"); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div aria-hidden className="absolute inset-0 -z-10 bg-ink">
+      <video ref={ref} autoPlay muted loop playsInline preload="metadata" poster="/video/hero-poster.webp" className="absolute inset-0 h-full w-full object-cover opacity-90 contrast-[1.08]">
+        <source src="/video/hero.webm" type="video/webm" />
+        <source src="/video/hero.mp4" type="video/mp4" />
+      </video>
+      <div className="absolute inset-0 bg-[#1b3a7a] mix-blend-multiply" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_44%_40%_at_50%_34%,rgba(5,11,26,0.72),rgba(5,11,26,0.25)_70%,transparent)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,11,26,0.45)_0%,transparent_22%,transparent_55%,#050b1a_96%)]" />
+    </div>
+  );
+}
