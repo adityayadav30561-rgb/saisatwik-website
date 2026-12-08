@@ -22,6 +22,15 @@ import MavroC from "@/components/sections/mavro/MavroC";
 import IndustriesA from "@/components/sections/industries/IndustriesA";
 import IndustriesB from "@/components/sections/industries/IndustriesB";
 import IndustriesC from "@/components/sections/industries/IndustriesC";
+import ProcessA from "@/components/sections/process/ProcessA";
+import ProcessB from "@/components/sections/process/ProcessB";
+import ProcessC from "@/components/sections/process/ProcessC";
+import LocationsA from "@/components/sections/locations/LocationsA";
+import LocationsB from "@/components/sections/locations/LocationsB";
+import LocationsC from "@/components/sections/locations/LocationsC";
+import TestimonialsA from "@/components/sections/testimonials/TestimonialsA";
+import TestimonialsB from "@/components/sections/testimonials/TestimonialsB";
+import TestimonialsC from "@/components/sections/testimonials/TestimonialsC";
 
 type Variant = { name: string; C: () => React.ReactElement; idea: string };
 export const LAB: Record<string, { name: string; winner?: string; variants: Record<string, Variant> }> = {
@@ -87,6 +96,30 @@ export const LAB: Record<string, { name: string; winner?: string; variants: Reco
       a: { name: "Hover-reveal list", C: IndustriesA, idea: "Big industry names in two columns; a preview card follows the cursor and swaps per industry." },
       b: { name: "Expanding panels", C: IndustriesB, idea: "The five SAP-focus industries as tall panels that widen on hover; the rest as chips." },
       c: { name: "Photo grid", C: IndustriesC, idea: "Bento of photo / tinted cards with inner parallax; construction leads as the big tile." },
+    },
+  },
+  process: {
+    name: "9 · How we deliver", winner: "c",
+    variants: {
+      a: { name: "Drawn path", C: ProcessA, idea: "A centre line draws as you scroll; the six SAP Activate phases alternate sides and light up as it reaches them." },
+      b: { name: "Horizontal track", C: ProcessB, idea: "The section pins and the phases slide past as one wide strip with a progress rail." },
+      c: { name: "Live project plan", C: ProcessC, idea: "A real-looking 52-week programme Gantt; phases auto-advance and a detail panel shows what you sign off." },
+    },
+  },
+  locations: {
+    name: "10 · Where we work", winner: "b",
+    variants: {
+      a: { name: "Live map", C: LocationsA, idea: "Dark dot-matrix map of the GCC and India; arcs fly from HQ to Riyadh, Dubai and Doha; all city pages linked." },
+      b: { name: "Two regions", C: LocationsB, idea: "GCC and India as two cards with cropped maps; hovering a city lights its dot." },
+      c: { name: "Same working day", C: LocationsC, idea: "Live clocks for each office and bars showing the 8 hours every team shares." },
+    },
+  },
+  testimonials: {
+    name: "11 · Testimonials", winner: "a",
+    variants: {
+      a: { name: "Spotlight quote", C: TestimonialsA, idea: "One big quote at a time with words rising in; a client list with progress bars drives autoplay." },
+      b: { name: "Quote wall", C: TestimonialsB, idea: "Two rows of full quotes drift in opposite directions and stop on hover." },
+      c: { name: "Card deck", C: TestimonialsC, idea: "A fanned stack of tinted quote cards; the top card tucks behind on next." },
     },
   },
 };
