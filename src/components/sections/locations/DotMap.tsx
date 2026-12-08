@@ -25,11 +25,11 @@ const LIGHT: Tone = { live: "#2563eb", next: "#93b4f0", india: "#10b981", land: 
  * Dot-matrix map of the GCC and India. Countries we serve are tinted; dots carry data-dot / data-c
  * so sections can animate them. Children render on top in the same coordinate space.
  */
-export default function DotMap({ dark = true, className = "", children, viewBox }: { dark?: boolean; className?: string; children?: React.ReactNode; viewBox?: string }) {
+export default function DotMap({ dark = true, className = "", children, viewBox, preserve }: { dark?: boolean; className?: string; children?: React.ReactNode; viewBox?: string; preserve?: string }) {
   const t = dark ? DARK : LIGHT;
   const fill = (c: string) => (c === "sa" || c === "ae" || c === "qa" ? t.live : c === "in" ? t.india : c ? t.next : t.land);
   return (
-    <svg viewBox={viewBox ?? `0 0 ${MAP_W} ${MAP_H}`} className={className} role="img" aria-label="Map of the GCC and India showing where SaiSatwik works">
+    <svg viewBox={viewBox ?? `0 0 ${MAP_W} ${MAP_H}`} preserveAspectRatio={preserve} className={className} role="img" aria-label="Map of the GCC and India showing where SaiSatwik works">
       <g>
         {dots.map((d, i) => <circle key={i} data-dot data-c={d.c || undefined} cx={d.x + G / 2} cy={d.y + G / 2} r={d.c ? 3.3 : 2.6} fill={fill(d.c)} />)}
       </g>

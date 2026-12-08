@@ -7,9 +7,12 @@ import { Phone } from "@/components/ui/Frames";
 import EppmGantt from "@/components/sap/EppmGantt";
 import { HERO } from "@/content/site";
 import { Ctas, Stats, countStats } from "./shared";
+import { MapField, PhotoField, PixelField } from "./HeroBg";
+
+export type HeroBg = "plain" | "pixels" | "map" | "photo";
 
 /** Variant B: "Cinematic reveal": centred headline; a large SAP EPPM screen tilts flat and scales up as you scroll, app phones slide in. */
-export default function HeroB() {
+export default function HeroB({ bg = "pixels" }: { bg?: HeroBg } = {}) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const el = root.current!;
@@ -41,7 +44,10 @@ export default function HeroB() {
     <section ref={root} className="relative isolate overflow-clip bg-ink text-white">
       <Header />
       <div data-scroll-zone className="relative h-[200vh]">
-        <div className="sticky top-0 flex h-[100svh] flex-col items-center overflow-hidden pt-28">
+        <div className="sticky top-0 isolate flex h-[100svh] flex-col items-center overflow-hidden pt-28">
+          {bg === "pixels" && <PixelField />}
+          {bg === "map" && <MapField />}
+          {bg === "photo" && <PhotoField />}
           <div data-hero-copy className="mx-auto max-w-[980px] px-6 text-center">
             <div data-eyebrow className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1.5 text-[12.5px] text-white/70 ring-1 ring-white/10">
               <span className="size-1.5 rounded-full bg-mint" />{HERO.eyebrow} · {HERO.regions.join(" · ")}

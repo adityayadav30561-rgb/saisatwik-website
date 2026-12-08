@@ -77,7 +77,7 @@ export default function Header({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
     <header data-header className="absolute inset-x-0 top-0 z-50" onMouseLeave={closeSoon}>
       <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between px-6">
-        <Link href="/" aria-label="SaiSatwik Technologies home"><Logo light={dark && !panel} /></Link>
+        <Link href="/" aria-label="SaiSatwik Technologies home"><Logo light={dark && !panel} className="h-12 w-auto" /></Link>
         <nav className={`hidden items-center gap-1 rounded-full px-2 py-1.5 text-[14px] transition lg:flex ${dark && !panel ? "bg-white/[0.04] text-white/75 ring-1 ring-white/10 backdrop-blur" : "bg-white text-navy/75 ring-1 ring-navy/10"}`}>
           {NAV.map((n) => {
             const p = key(n.label);

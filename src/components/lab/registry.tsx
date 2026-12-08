@@ -41,8 +41,21 @@ import CtaA from "@/components/sections/cta/CtaA";
 import CtaB from "@/components/sections/cta/CtaB";
 import CtaC from "@/components/sections/cta/CtaC";
 
+// Hero B with each candidate background (the layout is fixed; only the backdrop changes).
+const HeroPixels = () => <HeroB bg="pixels" />;
+const HeroMap = () => <HeroB bg="map" />;
+const HeroPhoto = () => <HeroB bg="photo" />;
+
 type Variant = { name: string; C: () => React.ReactElement; idea: string };
 export const LAB: Record<string, { name: string; winner?: string; variants: Record<string, Variant> }> = {
+  herobg: {
+    name: "1b · Hero background", winner: "a",
+    variants: {
+      a: { name: "Pixel field", C: HeroPixels, idea: "The logo's dissolving chevron built from live pixels: dense at the tip, scattering left, twinkling, brightening near the cursor." },
+      b: { name: "Network map", C: HeroMap, idea: "The GCC and India dot map behind the headline; arcs fly from Greater Noida to Riyadh, Dubai and Doha." },
+      c: { name: "Project photo", C: HeroPhoto, idea: "A site photograph from saisatwik.com, graded into brand navy." },
+    },
+  },
   hero: {
     name: "1 · Hero", winner: "b",
     variants: {

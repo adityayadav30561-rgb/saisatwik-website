@@ -13,7 +13,7 @@ export default async function LabVariant({ params }: PageProps<"/lab/[section]/[
   const { C } = v;
   return (
     <main>
-      {section !== "hero" && <div className="h-[30vh] bg-ink" />}
+      {!section.startsWith("hero") && <div className="h-[30vh] bg-ink" />}
       <C />
       <div className="h-[60vh] bg-ink" />
       <Link href="/lab" data-lab-badge className="fixed bottom-4 left-4 z-[100] rounded-full bg-black/80 px-3 py-1.5 font-mono text-[11px] text-white backdrop-blur">
