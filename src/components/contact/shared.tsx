@@ -41,21 +41,61 @@ export function NextSteps({ dark = false, title = "What happens next" }: { dark?
   );
 }
 
-/** Offices with their live local time. */
-export function Offices({ dark = false, cols = "sm:grid-cols-2 lg:grid-cols-4" }: { dark?: boolean; cols?: string }) {
-  const now = useNow(15000);
+/** Hours, minutes, seconds and UTC offset label for a time zone. */
+function partsIn(d: Date, tz: string) {
+  const f = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23", timeZoneName: "shortOffset" }).formatToParts(d);
+  const n = (t: string) => Number(f.find((x) => x.type === t)?.value ?? 0);
+  return { h: n("hour"), m: n("minute"), s: n("second"), off: (f.find((x) => x.type === "timeZoneName")?.value ?? "").replace("GMT", "GMT ") };
+}
+
+/** Analog clock face; hands are placed only once mounted so server and client markup match. */
+export function Clock({ tz, now, dark = false, className = "size-28" }: { tz: string; now: Date | null; dark?: boolean; className?: string }) {
+  const p = now ? partsIn(now, tz) : null;
+  const sec = p ? p.s * 6 : 0, min = p ? p.m * 6 + p.s * 0.1 : 0, hr = p ? (p.h % 12) * 30 + p.m * 0.5 : 0;
+  const night = p ? p.h < 7 || p.h >= 19 : false;
+  const ink = dark ? "#ffffff" : "#10244f";
+  const hand = (deg: number, len: number, w: number, col: string, tail = 8) => (
+    <line x1="50" y1={50 + tail} x2="50" y2={50 - len} stroke={col} strokeWidth={w} strokeLinecap="round" transform={`rotate(${deg} 50 50)`} />
+  );
+  return (
+    <svg viewBox="0 0 100 100" role="img" aria-label={p ? `${String(p.h).padStart(2, "0")}:${String(p.m).padStart(2, "0")} local time` : "Local time"} className={`shrink-0 ${className}`}>
+      <circle cx="50" cy="50" r="48" fill={dark ? (night ? "#0b1530" : "#13224a") : night ? "#eef2fb" : "#ffffff"} stroke={dark ? "rgba(255,255,255,0.14)" : "rgba(16,36,79,0.14)"} strokeWidth="1.5" />
+      {Array.from({ length: 60 }, (_, i) => {
+        const major = i % 5 === 0;
+        return <line key={i} x1="50" y1="5.5" x2="50" y2={major ? 12 : 8.5} stroke={ink} strokeOpacity={major ? 0.75 : 0.22} strokeWidth={major ? 1.8 : 0.9} strokeLinecap="round" transform={`rotate(${i * 6} 50 50)`} />;
+      })}
+      {p && <g>
+        {hand(hr, 24, 3.6, ink)}
+        {hand(min, 35, 2.4, ink)}
+        {hand(sec, 38, 1, dark ? "#60a5fa" : "#2563eb", 12)}
+      </g>}
+      <circle cx="50" cy="50" r="2.6" fill={dark ? "#60a5fa" : "#2563eb"} stroke={dark ? "#0b1530" : "#fff"} strokeWidth="1" />
+    </svg>
+  );
+}
+
+/** Offices with an analog clock showing each city's local time. */
+export function Offices({ dark = false, cols = "grid-cols-2 lg:grid-cols-4" }: { dark?: boolean; cols?: string }) {
+  const now = useNow(1000);
   return (
     <ul className={`grid gap-px overflow-hidden rounded-[16px] ${dark ? "bg-white/10" : "bg-navy/10"} ${cols}`}>
-      {OFFICES.map((o) => (
-        <li key={o.k} data-office className={`flex flex-col p-6 ${dark ? "bg-ink" : "bg-white"}`}>
-          <div className="flex items-baseline justify-between gap-3">
-            <span className={`text-[19px] font-semibold tracking-tight ${dark ? "text-white" : "text-navy"}`}>{o.city}</span>
-            <span suppressHydrationWarning className={`tabular font-mono text-[13px] ${dark ? "text-white/50" : "text-mute"}`}>{now ? fmt(now, o.tz) : "--:--"}</span>
-          </div>
-          <div className={`text-[13.5px] ${dark ? "text-white/55" : "text-mute"}`}>{o.country} · {o.role}</div>
-          {"lines" in o && o.lines && <address className={`mt-4 text-[13.5px] not-italic leading-relaxed ${dark ? "text-white/70" : "text-navy/80"}`}>{o.lines.map((l) => <div key={l}>{l}</div>)}</address>}
-        </li>
-      ))}
+      {OFFICES.map((o) => {
+        const p = now ? partsIn(now, o.tz) : null;
+        return (
+          <li key={o.k} data-office className={`flex flex-col p-5 sm:p-6 ${dark ? "bg-ink" : "bg-white"}`}>
+            <div className="flex flex-col items-start gap-3 min-[480px]:flex-row min-[480px]:items-center min-[480px]:gap-5">
+              <Clock tz={o.tz} now={now} dark={dark} className="h-auto w-[84px] sm:w-[96px]" />
+              <div>
+                <div suppressHydrationWarning className={`tabular font-mono text-[20px] leading-none sm:text-[22px] ${dark ? "text-white" : "text-navy"}`}>{now ? fmt(now, o.tz) : "--:--"}</div>
+                <div suppressHydrationWarning className={`mt-2 font-mono text-[11.5px] uppercase tracking-[0.12em] ${dark ? "text-white/45" : "text-mute"}`}>{p ? p.off : "\u00a0"}</div>
+              </div>
+            </div>
+            <div className={`mt-5 text-[17px] font-semibold tracking-tight sm:mt-6 sm:text-[19px] ${dark ? "text-white" : "text-navy"}`}>{o.city}</div>
+            <div className={`text-[13px] leading-snug sm:text-[13.5px] ${dark ? "text-white/55" : "text-mute"}`}>{o.country} · {o.role}</div>
+            {"lines" in o && o.lines && <address className={`mt-4 text-[12.5px] not-italic sm:text-[13.5px] leading-relaxed ${dark ? "text-white/70" : "text-navy/80"}`}>{o.lines.map((l) => <div key={l}>{l}</div>)}</address>}
+          </li>
+        );
+      })}
     </ul>
   );
 }

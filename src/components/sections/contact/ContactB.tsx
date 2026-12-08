@@ -81,7 +81,7 @@ export default function ContactB() {
           <div>
             <h2 className="text-[34px] leading-tight sm:text-[44px]">One team, <span className="accent">four cities.</span></h2>
             <p className="mt-4 max-w-[460px] text-[16px] leading-relaxed text-white/60">Delivery runs from our head office in Greater Noida; consultants work on site in Riyadh, Dubai and Doha.</p>
-            <div className="mt-8"><Offices dark cols="sm:grid-cols-2" /></div>
+            <div className="mt-8"><Offices dark cols="grid-cols-2" /></div>
           </div>
           <DotMap className="h-auto w-full"><Arcs /><Pins /></DotMap>
         </div>
