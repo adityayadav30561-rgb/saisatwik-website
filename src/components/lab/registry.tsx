@@ -101,7 +101,7 @@ export const LAB: Record<string, { name: string; winner?: string; page?: boolean
     },
   },
   industrypage: {
-    name: "Industry page · 1 · Hero", winner: "a", page: true,
+    name: "Industry page · 1 · Hero", winner: "b", page: true,
     variants: {
       a: { name: "Photo card", C: IndPageA, idea: "Dark page; copy left, a navy-graded photo on the right with an SAP screen overlapping its corner and status chips on top; facts row below." },
       b: { name: "Full bleed", C: IndPageB, idea: "The photo fills the first screen behind a large headline; the SAP screen floats over its bottom edge into the white page, with the facts beside it." },

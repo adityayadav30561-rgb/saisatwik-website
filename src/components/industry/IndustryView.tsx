@@ -10,7 +10,7 @@ const HEROES = { a: IndustryHero, b: IndustryHeroB, c: IndustryHeroC };
 import { Band, Challenges, Flow, Others, Solutions } from "./Sections";
 
 /** An industry page: hero, challenges, value chain, SAP screens, solutions, photo band, FAQ, other industries, CTA. */
-export default function IndustryView({ page, hero = "a" }: { page: IndustryPage; hero?: IndustryHeroVariant }) {
+export default function IndustryView({ page, hero = "b" }: { page: IndustryPage; hero?: IndustryHeroVariant }) {
   const Hero = HEROES[hero];
   return (
     <>
