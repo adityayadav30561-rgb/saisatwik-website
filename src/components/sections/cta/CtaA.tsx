@@ -6,8 +6,8 @@ import { CONTACT } from "@/content/more";
 import Footer from "@/components/Footer";
 
 /** Variant A: "Statement": a large serif promise revealed line by line, two actions and direct contact, then the footer. */
-type Cta = { head?: [string, string]; primary?: { label: string; href: string }; secondary?: { label: string; href: string } };
-const DEF: Required<Cta> = {
+export type Cta = { head?: [string, string]; primary?: { label: string; href: string }; secondary?: { label: string; href: string } };
+export const DEF: Required<Cta> = {
   head: ["Tell us where your SAP stands.", "We’ll show you the shortest way forward."],
   primary: { label: "Book a consultation →", href: "/contact/" },
   secondary: { label: "Free S/4HANA readiness check", href: "/services/sap/s4hana-migration/" },

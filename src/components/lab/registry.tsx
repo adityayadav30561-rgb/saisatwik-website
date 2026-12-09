@@ -60,6 +60,7 @@ import FaqC from "@/components/sections/faq/FaqC";
 import CtaA from "@/components/sections/cta/CtaA";
 import CtaB from "@/components/sections/cta/CtaB";
 import CtaC from "@/components/sections/cta/CtaC";
+import { CtaD, CtaE, CtaF } from "@/components/sections/cta/CtaAlt";
 import ContactA from "@/components/sections/contact/ContactA";
 import ContactB from "@/components/sections/contact/ContactB";
 import ContactC from "@/components/sections/contact/ContactC";
@@ -354,6 +355,9 @@ export const LAB: Record<string, { name: string; winner?: string; page?: boolean
       a: { name: "Statement", C: CtaA, idea: "A large serif promise revealed line by line on dark, two actions and direct contact." },
       b: { name: "Three ways to start", C: CtaB, idea: "Readiness check, consultant call or hiring: three free first steps as cards." },
       c: { name: "Write to us", C: CtaC, idea: "The email address is the headline: letters rise in, it underlines on hover." },
+      d: { name: "What happens next", C: () => <CtaD />, idea: "Light paper page: the promise and actions on the left; a white card with a consultant photo and the three steps after you get in touch." },
+      e: { name: "Photo band", C: () => <CtaE />, idea: "A meeting-room photo graded navy fills the section; the promise rises over it, actions and direct lines on a frosted strip." },
+      f: { name: "Brand panel", C: () => <CtaF />, idea: "A rounded brand-blue panel on a white page; promise and actions left, a real SAP launchpad rising out of its corner." },
     },
   },
   contact: {
