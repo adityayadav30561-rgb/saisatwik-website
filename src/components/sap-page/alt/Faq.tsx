@@ -6,7 +6,7 @@ import { CONTACT } from "@/content/more";
 import type { SapPage } from "@/content/sap-pages";
 
 /** B · "Open answers": no accordion; every question and answer visible in a two-column grid, for readers who scan. */
-export function FaqB({ page }: { page: SapPage }) {
+export function FaqB({ page }: { page: Pick<SapPage, "name" | "faqs" | "topic"> }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const q = gsap.utils.selector(root);
@@ -38,7 +38,7 @@ export function FaqB({ page }: { page: SapPage }) {
 }
 
 /** C · "Centred accordion": narrow centred column of questions on paper, with direct contact lines underneath. */
-export function FaqC({ page }: { page: SapPage }) {
+export function FaqC({ page }: { page: Pick<SapPage, "faqs" | "topic"> }) {
   const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(-1);
   useGSAP(() => {

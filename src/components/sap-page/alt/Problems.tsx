@@ -10,7 +10,7 @@ const intro = (root: React.RefObject<HTMLElement | null>) => {
 };
 
 /** B · "Before / after cards": each problem is a card whose lower half (the outcome) slides up over a paper "today" half. */
-export function ProblemsB({ page }: { page: SapPage }) {
+export function ProblemsB({ page, outcome }: { page: Pick<SapPage, "name" | "problems">; outcome?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     intro(root);
@@ -34,7 +34,7 @@ export function ProblemsB({ page }: { page: SapPage }) {
               </div>
               <div data-after className="relative flex-1 bg-white px-7 pb-7 pt-6">
                 <span className="absolute -top-4 left-7 grid size-8 place-items-center rounded-full bg-brand text-[14px] text-white">↓</span>
-                <div className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-brand">With {page.name}</div>
+                <div className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-brand">{outcome ?? `With ${page.name}`}</div>
                 <p className="mt-3 font-display text-[22px] leading-snug text-navy">{it.o}</p>
               </div>
             </article>
@@ -46,7 +46,7 @@ export function ProblemsB({ page }: { page: SapPage }) {
 }
 
 /** C · "Struck through": sticky heading left; on the right each problem is crossed out by a line drawn on scroll, and the outcome rises under it. */
-export function ProblemsC({ page }: { page: SapPage }) {
+export function ProblemsC({ page }: { page: Pick<SapPage, "problems"> }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const q = gsap.utils.selector(root);

@@ -5,7 +5,7 @@ import type { SapPage } from "@/content/sap-pages";
 import Intro from "../Intro";
 
 /** B · "Plan as a Gantt": each step is a bar on a staircase timeline that grows into place, like a project plan. */
-export function ApproachB({ page }: { page: SapPage }) {
+export function ApproachB({ page }: { page: Pick<SapPage, "approach"> }) {
   const root = useRef<HTMLElement>(null);
   const steps = page.approach.steps;
   const n = steps.length;
@@ -46,7 +46,7 @@ export function ApproachB({ page }: { page: SapPage }) {
 }
 
 /** C · "Stacked cards": each step is a large card that sticks and stacks over the previous one as you scroll. */
-export function ApproachC({ page }: { page: SapPage }) {
+export function ApproachC({ page }: { page: Pick<SapPage, "approach"> }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const q = gsap.utils.selector(root);

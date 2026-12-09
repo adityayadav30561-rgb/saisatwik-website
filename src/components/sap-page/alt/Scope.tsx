@@ -5,7 +5,7 @@ import type { SapPage } from "@/content/sap-pages";
 import Intro from "../Intro";
 
 /** B · "Index": white page, sticky heading; each group is a big serif name with its items as quiet chips. */
-export function ScopeB({ page }: { page: SapPage }) {
+export function ScopeB({ page }: { page: Pick<SapPage, "scope"> }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const q = gsap.utils.selector(root);
@@ -35,7 +35,7 @@ export function ScopeB({ page }: { page: SapPage }) {
 }
 
 /** C · "Navigator": navy band; group names as a vertical list on the left, the chosen group's items large on the right. */
-export function ScopeC({ page }: { page: SapPage }) {
+export function ScopeC({ page }: { page: Pick<SapPage, "scope"> }) {
   const root = useRef<HTMLElement>(null);
   const [i, setI] = useState(0);
   useGSAP(() => {

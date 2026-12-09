@@ -14,7 +14,9 @@ import { sapPage } from "@/content/sap-pages";
 import SapPageView from "@/components/sap-page/SapPageView";
 import IndustryView from "@/components/industry/IndustryView";
 import ServiceView from "@/components/service/ServiceView";
-import { servicePage } from "@/content/services";
+import { FAMILIES, servicePage } from "@/content/services";
+import { Band as SvcBand, More as SvcMore, Stack as SvcStack } from "@/components/service/Sections";
+import { BandB as SvcBandB, BandC as SvcBandC, MoreB as SvcMoreB, MoreC as SvcMoreC, StackB as SvcStackB, StackC as SvcStackC } from "@/components/service/alt/Sections";
 import { industryPage } from "@/content/industries";
 import HeroA from "@/components/sections/hero/HeroA";
 import HeroB from "@/components/sections/hero/HeroB";
@@ -87,6 +89,20 @@ const Custom = servicePage("custom-software-development")!;
 const SvcPageA = () => <ServiceView page={Custom} hero="a" />;
 const SvcPageB = () => <ServiceView page={Custom} hero="b" />;
 const SvcPageC = () => <ServiceView page={Custom} hero="c" />;
+const CustomT = { ...Custom, topic: FAMILIES[Custom.family].topic } as const;
+const SvcProblemsA = () => <Problems page={Custom} outcome="With SaiSatwik" />;
+const SvcProblemsB = () => <ProblemsB page={Custom} outcome="With SaiSatwik" />;
+const SvcProblemsC = () => <ProblemsC page={Custom} />;
+const SvcScopeA = () => <Scope page={Custom} />;
+const SvcScopeB = () => <ScopeB page={Custom} />;
+const SvcScopeC = () => <ScopeC page={Custom} />;
+const SvcApproachA = () => <Approach page={Custom} />;
+const SvcApproachB = () => <ApproachB page={Custom} />;
+const SvcApproachC = () => <ApproachC page={Custom} />;
+const svc = (C: (p: { page: typeof Custom }) => React.ReactElement) => function SvcSection() { return <C page={Custom} />; };
+const SvcFaqA = () => <SapFaq page={Custom} title={<>{Custom.name}: <span className="accent">straight answers.</span></>} />;
+const SvcFaqB = () => <SapFaqB page={CustomT} />;
+const SvcFaqC = () => <SapFaqC page={CustomT} />;
 
 type Variant = { name: string; C: () => React.ReactElement; idea: string };
 /** `page: true` entries are whole pages (header and footer included), shown without lab spacers. */
@@ -122,6 +138,62 @@ export const LAB: Record<string, { name: string; winner?: string; page?: boolean
       a: { name: "Dark split", C: SvcPageA, idea: "Dark stage like the homepage: copy left, the product screen right in a browser frame, facts row below." },
       b: { name: "Full bleed", C: SvcPageB, idea: "Like the industry pages: the service photo fills the first screen behind the headline; the product screen floats over its bottom edge, facts beside it." },
       c: { name: "Centred stage", C: SvcPageC, idea: "Light paper page, centred headline and buttons, the product screen full width below, tilting flat as you scroll; facts underneath." },
+    },
+  },
+  "svc-problems": {
+    name: "Service page · 2 · Problems → outcomes", winner: "a",
+    variants: {
+      a: { name: "Ruled list", C: SvcProblemsA, idea: "As on the SAP pages: today on the left, the outcome in serif on the right, joined by a line that draws in." },
+      b: { name: "Before / after cards", C: SvcProblemsB, idea: "Cards with a paper 'Today' half and a white 'With SaiSatwik' half that slides up into place." },
+      c: { name: "Struck through", C: SvcProblemsC, idea: "Sticky heading; each problem is crossed out by a red line as you scroll and the outcome rises beneath it." },
+    },
+  },
+  "svc-scope": {
+    name: "Service page · 3 · What's included", winner: "a",
+    variants: {
+      a: { name: "Navy grid", C: SvcScopeA, idea: "Navy band, groups in a ruled grid with short dash bullets." },
+      b: { name: "Index with chips", C: SvcScopeB, idea: "White page, sticky heading; each group a large serif name with its items as chips." },
+      c: { name: "Navigator", C: SvcScopeC, idea: "Navy band; group names as a vertical tab list, the chosen group's items shown large on the right." },
+    },
+  },
+  "svc-approach": {
+    name: "Service page · 4 · How we work", winner: "a",
+    variants: {
+      a: { name: "Timeline", C: SvcApproachA, idea: "Numbered steps on a line that draws across (down on phones), with duration, title and description." },
+      b: { name: "Plan as a Gantt", C: SvcApproachB, idea: "A project-plan table: phases on the left, bars stepping down a timeline grid." },
+      c: { name: "Stacked cards", C: SvcApproachC, idea: "Sticky heading; each step is a big card that sticks and stacks over the previous one as you scroll." },
+    },
+  },
+  "svc-stack": {
+    name: "Service page · 5 · Tools & client quote", winner: "a",
+    variants: {
+      a: { name: "Chips + quote card", C: svc(SvcStack), idea: "Tools as chips on the left, the client quote in a navy card on the right." },
+      b: { name: "Quote first", C: svc(SvcStackB), idea: "The client quote large and centred, words lighting up as it enters; the tools drift underneath in two slow marquee rows." },
+      c: { name: "Ruled index", C: svc(SvcStackC), idea: "Tools in a numbered four-column ruled grid whose rules draw in; the quote in a narrow column with a brand bar." },
+    },
+  },
+  "svc-band": {
+    name: "Service page · 6 · Photo band", winner: "a",
+    variants: {
+      a: { name: "Full bleed", C: svc(SvcBand), idea: "The family photo across the full width with a parallax drift, the line in serif over a dark gradient." },
+      b: { name: "Split", C: svc(SvcBandB), idea: "Photo wipes in on one half; a navy panel on the other with the line and the page's three facts." },
+      c: { name: "Framed", C: svc(SvcBandC), idea: "White page; the photo opens from a small rounded window to full width as you scroll; the line is a serif caption beneath." },
+    },
+  },
+  "svc-more": {
+    name: "Service page · 7 · More services & industries", winner: "a",
+    variants: {
+      a: { name: "Cards + lists", C: svc(SvcMore), idea: "The family's other services as icon cards; related services as a ruled list and industries as chips." },
+      b: { name: "Photo cards", C: svc(SvcMoreB), idea: "The family's services as a sideways-scrolling row of tall photo cards; related services and industries in two ruled columns." },
+      c: { name: "Dark index", C: svc(SvcMoreC), idea: "Navy band; the family's services as a big numbered serif list with sliding arrows; related services and industries in a side column." },
+    },
+  },
+  "svc-faq": {
+    name: "Service page · 8 · FAQ", winner: "a",
+    variants: {
+      a: { name: "Sticky accordion", C: SvcFaqA, idea: "Sticky heading and contact card, ruled serif accordion." },
+      b: { name: "Open answers", C: SvcFaqB, idea: "No accordion: every question and answer visible in two columns, with an 'Ask your own question' button." },
+      c: { name: "Centred accordion", C: SvcFaqC, idea: "Narrow centred column of rounded question cards on paper, contact lines underneath." },
     },
   },
   "sap-problems": {
