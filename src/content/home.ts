@@ -135,10 +135,10 @@ export const industryHref = (i: { slug: string; sap?: boolean }) => (i.sap ? `/i
 
 export const INDUSTRIES: Industry[] = [
   { slug: "construction", name: "Construction", line: "Project controls, subcontractor billing, equipment.", icon: "crane", img: "/industries/construction.webp", sap: true, tint: "#f59e0b" },
-  { slug: "oil-and-gas", name: "Oil & Gas", line: "Capex portfolios, turnarounds, joint ventures.", icon: "oil", sap: true, tint: "#0ea5e9" },
-  { slug: "public-sector", name: "Public Sector", line: "Programme governance and budget control.", icon: "gov", sap: true, tint: "#6366f1" },
-  { slug: "utilities", name: "Utilities", line: "Asset-intensive capital works and maintenance.", icon: "bolt", sap: true, tint: "#10b981" },
-  { slug: "manufacturing", name: "Manufacturing", line: "Plants, BOMs, quality and supply chain.", icon: "factory", sap: true, tint: "#ef4444" },
+  { slug: "oil-and-gas", name: "Oil & Gas", line: "Capex portfolios, turnarounds, joint ventures.", icon: "oil", img: "/industries/oil-and-gas.webp", sap: true, tint: "#0ea5e9" },
+  { slug: "public-sector", name: "Public Sector", line: "Programme governance and budget control.", icon: "gov", img: "/industries/public-sector.webp", sap: true, tint: "#6366f1" },
+  { slug: "utilities", name: "Utilities", line: "Asset-intensive capital works and maintenance.", icon: "bolt", img: "/industries/utilities.webp", sap: true, tint: "#10b981" },
+  { slug: "manufacturing", name: "Manufacturing", line: "Plants, BOMs, quality and supply chain.", icon: "factory", img: "/industries/manufacturing-line.webp", sap: true, tint: "#ef4444" },
   { slug: "logistics", name: "Logistics & Transport", line: "Fleet, warehousing and delivery visibility.", icon: "truck", img: "/industries/logistics.webp", tint: "#f97316" },
   { slug: "bfsi", name: "Banking & Finance", line: "Secure, compliant core and customer apps.", icon: "bank", img: "/industries/bfsi.webp", tint: "#2563eb" },
   { slug: "fintech", name: "Fintech", line: "Payments, lending and wallets that scale.", icon: "coin", img: "/industries/fintech.webp", tint: "#8b5cf6" },
