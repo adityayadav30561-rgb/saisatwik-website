@@ -6,7 +6,7 @@ import { INDUSTRIES } from "@/content/home";
 import { sapHref, sapPage, type SapPage } from "@/content/sap-pages";
 import Intro from "../Intro";
 
-const rel = (page: SapPage) => page.related.map(sapPage).filter((p): p is SapPage => !!p);
+const rel = (page: SapPage) => page.related.map(sapPage).filter((p): p is SapPage => !!p).slice(0, 4);
 
 /** B · "Industry tiles": each industry a tile with its colour band and note; related pages as a ruled list with arrows. */
 export function RelatedB({ page }: { page: SapPage }) {

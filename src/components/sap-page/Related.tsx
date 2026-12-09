@@ -17,7 +17,7 @@ export default function Related({ page }: { page: SapPage }) {
     gsap.from(q("[data-ind]"), { y: 24, opacity: 0, duration: 0.9, stagger: 0.06, ease: "expo.out", scrollTrigger: { trigger: q("[data-inds]")[0], start: "top 80%" } });
     gsap.from(q("[data-rel]"), { y: 40, opacity: 0, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: q("[data-rels]")[0], start: "top 85%" } });
   }, { scope: root });
-  const related = page.related.map(sapPage).filter((p): p is SapPage => !!p);
+  const related = page.related.map(sapPage).filter((p): p is SapPage => !!p).slice(0, 4);
   return (
     <section ref={root} className="bg-paper py-20 sm:py-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-6">
