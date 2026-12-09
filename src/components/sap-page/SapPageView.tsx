@@ -1,4 +1,4 @@
-import CtaA from "@/components/sections/cta/CtaA";
+import { CtaF } from "@/components/sections/cta/CtaAlt";
 import type { SapPage } from "@/content/sap-pages";
 import Hero, { type HeroVariant } from "./Hero";
 import Problems from "./Problems";
@@ -19,7 +19,7 @@ export default function SapPageView({ page, hero = "a" }: { page: SapPage; hero?
       <Approach page={page} />
       <Related page={page} />
       <Faq page={page} />
-      <CtaA />
+      <CtaF />
     </>
   );
 }

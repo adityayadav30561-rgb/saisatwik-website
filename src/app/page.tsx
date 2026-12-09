@@ -11,7 +11,7 @@ import LocationsB from "@/components/sections/locations/LocationsB";
 import TestimonialsA from "@/components/sections/testimonials/TestimonialsA";
 import InsightsA from "@/components/sections/insights/InsightsA";
 import FaqA from "@/components/sections/faq/FaqA";
-import CtaA from "@/components/sections/cta/CtaA";
+import { CtaF } from "@/components/sections/cta/CtaAlt";
 
 // Homepage: each section is the winning design from /lab.
 export default function Home() {
@@ -30,7 +30,7 @@ export default function Home() {
       <TestimonialsA />
       <InsightsA />
       <FaqA />
-      <CtaA />
+      <CtaF />
     </main>
   );
 }

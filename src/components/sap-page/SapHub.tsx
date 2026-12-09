@@ -6,7 +6,7 @@ import Header from "@/components/Header";
 import ScaledScreen from "@/components/ui/ScaledScreen";
 import { CATALOG } from "@/components/sap/catalog";
 import EccA from "@/components/sections/ecc/EccA";
-import CtaA from "@/components/sections/cta/CtaA";
+import { CtaF } from "@/components/sections/cta/CtaAlt";
 import { SAP_HUB, SERVICES, SOLUTIONS, sapHref } from "@/content/sap-pages";
 import Intro from "./Intro";
 
@@ -106,7 +106,7 @@ export default function SapHub() {
         </div>
       </section>
 
-      <CtaA />
+      <CtaF />
     </div>
   );
 }

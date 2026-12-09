@@ -116,7 +116,7 @@ export function CtaE({ head = DEF.head, primary = DEF.primary, secondary = DEF.s
   );
 }
 
-/** F · "Brand panel": a white page holding a rounded brand-blue panel; promise and actions on the left, a real SAP launchpad rising out of the panel's corner on the right. */
+/** F · "Brand panel": a white page holding a rounded navy panel; promise and actions on the left, a real SAP launchpad rising out of the panel's corner on the right. */
 export function CtaF({ head = DEF.head, primary = DEF.primary, secondary = DEF.secondary }: Cta = {}) {
   const root = useRef<HTMLElement>(null);
   const S = CATALOG["launchpad"];
@@ -131,17 +131,17 @@ export function CtaF({ head = DEF.head, primary = DEF.primary, secondary = DEF.s
     <>
       <section ref={root} className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-6">
-          <div className="relative overflow-hidden rounded-[28px] bg-brand text-white">
-            <div aria-hidden className="absolute -right-40 -top-40 size-[520px] rounded-full bg-white/10" />
+          <div className="relative overflow-hidden rounded-[28px] bg-navy text-white">
+            <div aria-hidden className="absolute -right-40 -top-40 size-[520px] rounded-full bg-white/[0.04]" />
             <div className="relative grid lg:grid-cols-[1.1fr_0.9fr]">
               <div className="px-7 py-14 sm:px-14 sm:py-20">
-                <div data-in className="text-[13px] font-medium uppercase tracking-[0.18em] text-white/70">Next step</div>
-                <h2 data-head className="mt-5 text-balance text-[38px] leading-[1.05] sm:text-[58px]">{head[0]} <span className="text-white/65">{head[1]}</span></h2>
+                <div data-in className="text-[13px] font-medium uppercase tracking-[0.18em] text-glow">Next step</div>
+                <h2 data-head className="mt-5 text-balance text-[38px] leading-[1.05] sm:text-[58px]">{head[0]} <span className="accent">{head[1]}</span></h2>
                 <div data-in className="mt-10 flex flex-wrap gap-3">
-                  <Link href={primary.href} className="rounded-full bg-white px-7 py-4 text-[16px] font-medium text-brand transition hover:bg-navy hover:text-white">{primary.label}</Link>
-                  <Link href={secondary.href} className="rounded-full px-7 py-4 text-[16px] ring-1 ring-white/40 transition hover:bg-white/10">{secondary.label}</Link>
+                  <Link href={primary.href} className="rounded-full bg-white px-7 py-4 text-[16px] font-medium text-navy transition hover:bg-brand hover:text-white">{primary.label}</Link>
+                  <Link href={secondary.href} className="rounded-full px-7 py-4 text-[16px] ring-1 ring-white/30 transition hover:bg-white/10">{secondary.label}</Link>
                 </div>
-                <div data-in className="mt-10 border-t border-white/20 pt-6"><Direct dark /></div>
+                <div data-in className="mt-10 border-t border-white/15 pt-6"><Direct dark /></div>
               </div>
               <div className="relative hidden min-h-[420px] lg:block">
                 <div data-shot className="absolute -bottom-10 left-4 w-[720px] overflow-hidden rounded-[12px] bg-white shadow-[0_50px_90px_-30px_rgba(5,11,26,0.55)] ring-1 ring-black/10">

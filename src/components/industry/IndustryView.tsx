@@ -1,4 +1,4 @@
-import CtaA from "@/components/sections/cta/CtaA";
+import { CtaF } from "@/components/sections/cta/CtaAlt";
 import ScreenTour from "@/components/sap-page/ScreenTour";
 import Faq from "@/components/sap-page/Faq";
 import type { IndustryPage } from "@/content/industries";
@@ -22,7 +22,7 @@ export default function IndustryView({ page, hero = "b" }: { page: IndustryPage;
       <Band page={page} />
       <Faq page={page} title={<>SAP for {page.name.toLowerCase()}: <span className="accent">straight answers.</span></>} />
       <Others page={page} />
-      <CtaA />
+      <CtaF />
     </>
   );
 }

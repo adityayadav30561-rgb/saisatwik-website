@@ -1,4 +1,4 @@
-import CtaA from "@/components/sections/cta/CtaA";
+import { CtaF } from "@/components/sections/cta/CtaAlt";
 import Problems from "@/components/sap-page/Problems";
 import Scope from "@/components/sap-page/Scope";
 import { ApproachB } from "@/components/sap-page/alt/Approach";
@@ -20,7 +20,7 @@ export default function ServiceView({ page, hero = "a" }: { page: ServicePage; h
       <Band page={page} />
       <MoreB page={page} />
       <Faq page={page} title={<>{page.name}: <span className="accent">straight answers.</span></>} />
-      <CtaA head={["Tell us what you need.", "A consultant replies within one working day."]} primary={{ label: `${page.hero.cta} →`, href: `/contact/?topic=${FAMILIES[page.family].topic}` }} secondary={{ label: "All services", href: "/services/" }} />
+      <CtaF head={["Tell us what you need.", "A consultant replies within one working day."]} primary={{ label: `${page.hero.cta} →`, href: `/contact/?topic=${FAMILIES[page.family].topic}` }} secondary={{ label: "All services", href: "/services/" }} />
     </>
   );
 }

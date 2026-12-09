@@ -6,7 +6,7 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import Header from "@/components/Header";
 import Glyph from "@/components/ui/Glyph";
 import ScaledScreen from "@/components/ui/ScaledScreen";
-import CtaA from "@/components/sections/cta/CtaA";
+import { CtaF } from "@/components/sections/cta/CtaAlt";
 import { CATALOG } from "@/components/sap/catalog";
 import { SERVICES as HOME_SERVICES } from "@/content/home";
 import { SAP_PAGES } from "@/content/sap-pages";
@@ -96,7 +96,7 @@ export default function ServicesHub() {
           })}
         </div>
       </section>
-      <CtaA head={["Tell us what you need.", "A consultant replies within one working day."]} secondary={{ label: "Explore SAP services", href: "/services/sap/" }} />
+      <CtaF head={["Tell us what you need.", "A consultant replies within one working day."]} secondary={{ label: "Explore SAP services", href: "/services/sap/" }} />
     </div>
   );
 }

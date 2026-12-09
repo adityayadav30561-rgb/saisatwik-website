@@ -5,7 +5,7 @@ import Link from "next/link";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import Header from "@/components/Header";
 import Glyph from "@/components/ui/Glyph";
-import CtaA from "@/components/sections/cta/CtaA";
+import { CtaF } from "@/components/sections/cta/CtaAlt";
 import Intro from "@/components/sap-page/Intro";
 import { INDUSTRIES } from "@/content/home";
 import { INDUSTRY_PAGES, INDUSTRIES_HUB } from "@/content/industries";
@@ -73,7 +73,7 @@ export default function IndustriesHub() {
           </ul>
         </div>
       </section>
-      <CtaA />
+      <CtaF />
     </div>
   );
 }
