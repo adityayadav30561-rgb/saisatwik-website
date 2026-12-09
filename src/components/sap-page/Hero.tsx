@@ -25,7 +25,6 @@ function Actions({ page, dark }: { page: SapPage; dark: boolean }) {
   return (
     <div data-in className="flex flex-wrap gap-3">
       <Link href={`/contact/?topic=${page.topic}`} className={`rounded-full px-6 py-3.5 text-[15.5px] font-medium transition ${dark ? "bg-white text-ink hover:bg-glow hover:text-white" : "bg-brand text-white hover:bg-navy"}`}>{page.hero.cta} →</Link>
-      <a href="#screens" className={`rounded-full px-6 py-3.5 text-[15.5px] ring-1 transition ${dark ? "text-white ring-white/25 hover:bg-white/10" : "text-navy ring-navy/20 hover:bg-navy/5"}`}>See the screens ↓</a>
     </div>
   );
 }
