@@ -82,7 +82,7 @@ export const SOFTWARE: ServicePage[] = [
         { t: "Integration", items: ["ERP and CRM connectors", "Single sign-on", "Data sync and reporting feeds"] },
       ],
     },
-    stack: ["React", "Next.js", "Node.js", ".NET", "PostgreSQL", "SQL Server", "Azure", "AWS", "SAP BTP", "REST and OData APIs"],
+    stack: ["React", "Next.js", "Node.js", ".NET", "PostgreSQL", "SQL Server", "Azure", "AWS", "SAP BTP", "TypeScript"],
     industries: ["construction", "logistics", "manufacturing", "healthcare"],
     faqs: [
       { q: "How long does a first release take?", a: "Most internal tools reach a first usable release in 8 to 14 weeks, depending on integrations. We agree the scope of that first release during discovery." },
@@ -190,7 +190,7 @@ export const SOFTWARE: ServicePage[] = [
         { t: "Integration", items: ["ERP and POS sync", "Marketplace feeds", "Analytics and tracking"] },
       ],
     },
-    stack: ["Next.js", "Shopify", "React Native", "Node.js", "PostgreSQL", "Payment gateways", "Courier APIs", "Business Central", "SAP"],
+    stack: ["Next.js", "Shopify", "React Native", "Node.js", "PostgreSQL", "Stripe", "Apple Pay", "Business Central", "SAP"],
     industries: ["retail", "healthcare", "travel"],
     faqs: [
       { q: "Shopify or custom?", a: "Shopify suits most retailers starting out or with standard catalogues. Custom or headless builds suit complex catalogues, B2B pricing or deep ERP integration. We will recommend one after looking at your catalogue and processes." },

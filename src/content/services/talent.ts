@@ -78,7 +78,7 @@ export const TALENT: ServicePage[] = [
         { t: "Continuity", items: ["Replacements", "Extensions", "Knowledge handover"] },
       ],
     },
-    stack: ["SAP", "Software development", "Data and BI", "QA", "Project management"],
+    stack: ["SAP", "React", "Node.js", ".NET", "Java", "Python", "Power BI", "AWS", "Azure", "Jira"],
     industries: IND,
     faqs: [
       { q: "What is the difference from staff augmentation?", a: "They overlap. Contract staffing emphasises that we employ the professional for a fixed term; staff augmentation describes adding them to your team. Many clients use both terms for the same arrangement." },
@@ -114,7 +114,7 @@ export const TALENT: ServicePage[] = [
         { t: "Support", items: ["Offer negotiation", "Relocation guidance", "Onboarding check-ins"] },
       ],
     },
-    stack: ["SAP S/4HANA", "SuccessFactors", "BTP", "Cloud", "Data", "Software engineering"],
+    stack: ["SAP S/4HANA", "SuccessFactors", "SAP BTP", "AWS", "Azure", "Python", "Power BI", "React"],
     industries: IND,
     faqs: [
       { q: "How do you charge?", a: "A success fee when the candidate joins, as a percentage of annual salary. Terms are agreed before the search starts." },
@@ -150,7 +150,7 @@ export const TALENT: ServicePage[] = [
         { t: "Onboarding", items: ["Offers and documentation", "Joining follow-up", "First-month check-ins"] },
       ],
     },
-    stack: ["Applicant tracking systems", "Online assessments", "Video interviews", "Hiring dashboards"],
+    stack: ["LinkedIn", "Microsoft Teams", "Zoom", "Google Meet", "Excel", "Power BI"],
     industries: ["construction", "logistics", "retail", "bfsi"],
     faqs: [
       { q: "What roles suit bulk hiring?", a: "Roles with many similar positions: support agents, junior developers, testers, project engineers and site roles." },

@@ -7,6 +7,7 @@ import Glyph from "@/components/ui/Glyph";
 import Intro from "@/components/sap-page/Intro";
 import ScaledScreen from "@/components/ui/ScaledScreen";
 import { SVC_SCREENS } from "@/components/svc-screens";
+import { logoFor } from "@/content/logos";
 import { APP_CASES, INDUSTRIES, industryHref, TESTIMONIALS } from "@/content/home";
 import { FAMILIES, relatedCard, serviceHref, servicePage, type ServicePage } from "@/content/services";
 
@@ -22,7 +23,24 @@ const industriesOf = (page: ServicePage) =>
 
 /* ───────────────────────── Stack ───────────────────────── */
 
-/** B · "Quote first": the client quote large and centred on paper, the tools running underneath as a slow two-row marquee. */
+/** One tool as a logo tile: the PNG logo with its name beneath, or the name alone where there is no logo (SAP products). */
+function LogoTile({ name }: { name: string }) {
+  const src = logoFor(name);
+  return (
+    <li className="flex h-[124px] w-[176px] shrink-0 flex-col items-center justify-center gap-3 rounded-[16px] bg-white px-4 ring-1 ring-navy/[0.08]">
+      {src ? (
+        <>
+          <Image src={src} alt="" width={120} height={44} className="h-11 w-auto max-w-[120px] object-contain" />
+          <span className="text-center text-[13px] leading-tight text-mute">{name}</span>
+        </>
+      ) : (
+        <span className="text-balance text-center font-display text-[20px] leading-tight text-navy">{name}</span>
+      )}
+    </li>
+  );
+}
+
+/** B · "Quote first": the client quote large and centred on paper; the tools drift underneath as a wall of logo tiles. */
 export function StackB({ page }: { page: ServicePage }) {
   const root = useRef<HTMLElement>(null);
   const t = quoteOf(page);
@@ -33,12 +51,13 @@ export function StackB({ page }: { page: ServicePage }) {
     tl.from(q("[data-in]"), { y: 30, opacity: 0, duration: 1, stagger: 0.08, ease: "expo.out" });
     if (words) tl.from(words.words, { opacity: 0.12, duration: 0.6, stagger: 0.03, ease: "none" }, 0.1);
     q("[data-track]").forEach((el: Element, i: number) => {
-      gsap.fromTo(el, { xPercent: i ? -50 : 0 }, { xPercent: i ? 0 : -50, duration: 40, ease: "none", repeat: -1 });
+      gsap.fromTo(el, { xPercent: i % 2 ? -50 : 0 }, { xPercent: i % 2 ? 0 : -50, duration: 45, ease: "none", repeat: -1 });
     });
     return () => words?.revert();
   }, { scope: root });
-  const half = Math.ceil(page.stack.length / 2);
-  const rows = [page.stack.slice(0, half), page.stack.slice(half)];
+  const rows = page.stack.length >= 8 ? [page.stack.slice(0, Math.ceil(page.stack.length / 2)), page.stack.slice(Math.ceil(page.stack.length / 2))] : [page.stack];
+  // Each track holds two identical halves (so a -50% shift loops seamlessly), each half wide enough to fill a wide screen.
+  const track = (r: string[]) => { const n = Math.max(1, Math.ceil(1800 / (r.length * 188))); const half = Array.from({ length: n }, () => r).flat(); return [...half, ...half]; };
   return (
     <section ref={root} className="overflow-hidden bg-paper py-20 sm:py-28">
       <div className="mx-auto max-w-[1000px] px-5 text-center sm:px-6">
@@ -51,15 +70,14 @@ export function StackB({ page }: { page: ServicePage }) {
         ) : (
           <h2 data-in className="text-[34px] leading-[1.08] text-navy sm:text-[44px]">What we <span className="accent">work with.</span></h2>
         )}
-        <div data-in className="mt-16 text-[13px] font-medium uppercase tracking-[0.18em] text-brand">Tools and platforms we use</div>
+        <div data-in className="mt-16 text-[13px] font-medium uppercase tracking-[0.18em] text-brand">{t ? "Tools and platforms we use" : "Tools and platforms"}</div>
       </div>
-      <div className="mt-8 space-y-3 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+      <ul className="sr-only">{page.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+      <div aria-hidden className="mt-8 space-y-3 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
         {rows.map((r, i) => (
           <div key={i} className="flex">
             <ul data-track className="flex shrink-0 gap-3 pr-3">
-              {[...r, ...r, ...r, ...r].map((s, k) => (
-                <li key={k} className="whitespace-nowrap rounded-full bg-white px-5 py-2.5 font-display text-[19px] text-navy ring-1 ring-navy/10">{s}</li>
-              ))}
+              {track(r).map((s, k) => <LogoTile key={k} name={s} />)}
             </ul>
           </div>
         ))}

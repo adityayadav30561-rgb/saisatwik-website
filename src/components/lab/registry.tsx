@@ -157,7 +157,7 @@ export const LAB: Record<string, { name: string; winner?: string; page?: boolean
     },
   },
   "svc-approach": {
-    name: "Service page · 4 · How we work", winner: "a",
+    name: "Service page · 4 · How we work", winner: "b",
     variants: {
       a: { name: "Timeline", C: SvcApproachA, idea: "Numbered steps on a line that draws across (down on phones), with duration, title and description." },
       b: { name: "Plan as a Gantt", C: SvcApproachB, idea: "A project-plan table: phases on the left, bars stepping down a timeline grid." },
@@ -165,10 +165,10 @@ export const LAB: Record<string, { name: string; winner?: string; page?: boolean
     },
   },
   "svc-stack": {
-    name: "Service page · 5 · Tools & client quote", winner: "a",
+    name: "Service page · 5 · Tools & client quote", winner: "b",
     variants: {
       a: { name: "Chips + quote card", C: svc(SvcStack), idea: "Tools as chips on the left, the client quote in a navy card on the right." },
-      b: { name: "Quote first", C: svc(SvcStackB), idea: "The client quote large and centred, words lighting up as it enters; the tools drift underneath in two slow marquee rows." },
+      b: { name: "Quote first", C: svc(SvcStackB), idea: "The client quote large and centred, words lighting up as it enters; the tools drift underneath as a wall of logo tiles (SAP products as names only)." },
       c: { name: "Ruled index", C: svc(SvcStackC), idea: "Tools in a numbered four-column ruled grid whose rules draw in; the quote in a narrow column with a brand bar." },
     },
   },
@@ -181,7 +181,7 @@ export const LAB: Record<string, { name: string; winner?: string; page?: boolean
     },
   },
   "svc-more": {
-    name: "Service page · 7 · More services & industries", winner: "a",
+    name: "Service page · 7 · More services & industries", winner: "b",
     variants: {
       a: { name: "Cards + lists", C: svc(SvcMore), idea: "The family's other services as icon cards; related services as a ruled list and industries as chips." },
       b: { name: "Photo cards", C: svc(SvcMoreB), idea: "The family's services as a sideways-scrolling row of tall photo cards; related services and industries in two ruled columns." },

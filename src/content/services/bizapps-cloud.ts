@@ -52,7 +52,7 @@ export const BIZAPPS: ServicePage[] = [
       ],
     },
     approach: bizApproach,
-    stack: ["Dynamics 365 Business Central", "AL extensions", "Power Automate", "Power BI", "Salesforce Sales Cloud", "Service Cloud", "Apex", "Lightning Web Components"],
+    stack: ["Dynamics 365 Business Central", "Power Automate", "Power BI", "Salesforce Sales Cloud", "Service Cloud", "Apex", "Lightning Web Components"],
     industries: ["retail", "logistics", "manufacturing", "healthcare"],
     faqs: [
       { q: "Business Central or SAP Business One?", a: "Both fit growing companies. Business Central suits organisations already on Microsoft 365 and wanting cloud-first ERP; Business One suits companies in the SAP ecosystem. We implement both and will recommend one honestly." },
@@ -89,7 +89,7 @@ export const BIZAPPS: ServicePage[] = [
       ],
     },
     approach: bizApproach,
-    stack: ["Business Central online", "AL", "Power Automate", "Power BI", "Microsoft 365", "Azure"],
+    stack: ["Business Central online", "Power Automate", "Power BI", "Microsoft 365", "Azure"],
     industries: ["retail", "logistics", "manufacturing"],
     faqs: [
       { q: "How long does a Business Central implementation take?", a: "A standard implementation for a single company typically takes 8 to 16 weeks, depending on integrations and data migration." },

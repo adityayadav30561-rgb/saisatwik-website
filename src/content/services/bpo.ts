@@ -189,7 +189,7 @@ export const BPO: ServicePage[] = [
         { t: "Knowledge", items: ["Articles and macros", "Release notes for agents", "Self-service content"] },
       ],
     },
-    stack: ["Jira Service Management", "Zendesk", "Freshdesk", "ServiceNow", "Remote desktop tools", "Slack"],
+    stack: ["Jira Service Management", "Zendesk", "Freshdesk", "ServiceNow", "Slack", "Microsoft Teams"],
     industries: ["fintech", "healthcare", "retail", "logistics"],
     faqs: [
       { q: "Can you support SaaS products?", a: "Yes. We support web and mobile SaaS products, including access to admin tools and logs under agreed permissions." },
@@ -225,7 +225,7 @@ export const BPO: ServicePage[] = [
         { t: "Control", items: ["Scripts and objection handling", "Call recording and QA", "Daily results"] },
       ],
     },
-    stack: ["Salesforce", "HubSpot", "Zoho CRM", "Progressive dialers", "Call recording and QA tools"],
+    stack: ["Salesforce", "HubSpot", "Zoho CRM", "Microsoft Teams", "Excel"],
     industries: ["bfsi", "fintech", "retail", "travel"],
     faqs: [
       { q: "Do you provide calling lists?", a: "No. We call your customers and leads who have consented to contact. We check lists against do-not-call registers where they apply." },
@@ -261,7 +261,7 @@ export const BPO: ServicePage[] = [
         { t: "Quality", items: ["Double-entry", "Validation rules", "Accuracy reporting"] },
       ],
     },
-    stack: ["SAP", "Business Central", "Excel", "OCR tools", "Shopify", "Custom portals"],
+    stack: ["SAP", "Business Central", "Excel", "Shopify", "Power Automate", "Outlook"],
     industries: ["retail", "healthcare", "logistics", "bfsi"],
     faqs: [
       { q: "How do you keep data secure?", a: "Access is limited to named staff on managed devices, under confidentiality agreements, with your data kept in your systems where possible." },

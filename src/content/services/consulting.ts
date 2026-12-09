@@ -41,7 +41,7 @@ export const CONSULTING: ServicePage[] = [
         { t: "Digital transformation", items: ["Transformation roadmaps", "Programme management", "Change and adoption"] },
       ],
     },
-    stack: ["SAP Signavio", "BPMN 2.0", "TOGAF-style architecture", "Power BI", "Jira", "Miro"],
+    stack: ["SAP Signavio", "Power BI", "Jira", "Confluence", "Miro", "Visio"],
     industries: ["construction", "manufacturing", "public-sector", "bfsi"],
     faqs: [
       { q: "Are you tied to particular vendors?", a: "We implement SAP, Business Central and Salesforce, and say so openly. In selection work we compare options on your criteria and recommend what fits, including products we do not implement." },
@@ -113,7 +113,7 @@ export const CONSULTING: ServicePage[] = [
         { t: "Enablement", items: ["Systems to support the model", "Dashboards", "Training managers"] },
       ],
     },
-    stack: ["Power BI", "SAP Analytics Cloud", "Excel models", "Process maps"],
+    stack: ["Power BI", "SAP Analytics Cloud", "Excel", "Python", "Miro"],
     industries: ["retail", "logistics", "construction", "healthcare"],
     faqs: [
       { q: "Do you work with family-owned businesses?", a: "Yes. Many of our clients are owner-led companies professionalising their management as they grow." },
@@ -149,7 +149,7 @@ export const CONSULTING: ServicePage[] = [
         { t: "Outputs", items: ["BPMN process maps", "SOPs and RACI", "Automation backlog"] },
       ],
     },
-    stack: ["BPMN 2.0", "SAP Signavio", "Power Automate", "SAP Build Process Automation", "Visio", "Miro"],
+    stack: ["SAP Signavio", "Power Automate", "SAP Build Process Automation", "Visio", "Miro"],
     industries: ["manufacturing", "construction", "logistics", "public-sector"],
     faqs: [
       { q: "Should we redesign processes before an ERP project?", a: "Yes, at least the key ones. It avoids paying to configure and test processes you would change anyway." },

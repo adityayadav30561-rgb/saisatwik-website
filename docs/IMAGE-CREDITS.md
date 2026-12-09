@@ -35,3 +35,7 @@ From the saisatwik.com media library: construction.webp, oil-and-gas.webp (refin
 | support-floor.webp | photo-1560264280-88b68371db39 |
 | talent.webp | photo-1551836022-d5d88e9218df |
 | talent-offer.webp | photo-1549923746-c502d488b3ea |
+
+## Tool and platform logos (`public/logos/`)
+
+PNG renders of logos from the open-source Iconify "logos" (svgporn) and "devicon" sets and Simple Icons v9, used to name the tools we work with. All logos are trademarks of their owners. SAP products are shown as names only, without SAP logos.
